@@ -16,6 +16,32 @@ def load_letters():
             return json.load(f)
     return []
 
+def get_candidate_models(api_key):
+    preferred = [
+        "gemini-4-neon",
+        "gemini-4-carbon",
+        "gemini-3.1-flash",
+        "gemini-3-flash",
+        "gemini-2.5-flash-lite",
+    ]
+    try:
+        list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        with urllib.request.urlopen(list_url, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        available = []
+        for m in data.get("models", []):
+            methods = m.get("supportedGenerationMethods", [])
+            name = m.get("name", "").replace("models/", "")
+            if "generateContent" in methods and "flash" in name or "neon" in name or "carbon" in name:
+                if "image" not in name and "audio" not in name and "tts" not in name:
+                    available.append(name)
+        for name in available:
+            if name not in preferred:
+                preferred.append(name)
+    except Exception as e:
+        print("Model list lookup skipped:", e)
+    return preferred
+
 def generate_with_gemini(existing_titles):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -28,29 +54,28 @@ def generate_with_gemini(existing_titles):
 
 아래 조건에 맞춰 오늘의 아침 편지 1편을 JSON 형식으로만 작성해 주세요.
 1. 아침 이야기 (title, body, closing):
-   - 계절감, 일상 속 작은 위로, 가족·이웃 간의 정, 마음의 여유를 주제로 40~60대 독자가 읽어도 담백하고 따뜻하게 공감할 수 있는 수필(에세이) 2문단(문단 사이 \n\n)으로 작성하세요.
+   - 계절감, 일상 속 작은 위로, 가족·이웃 간의 정, 마음의 여유를 주제로 40~60대 독자가 읽어도 담백하고 따뜻하게 공감할 수 있는 수필(에세이) 2문단(문단 사이 \\n\\n)으로 작성하세요.
    - 명언이나 인용구 형식은 넣지 마세요.
    - 최근 사용된 제목({recent_list})과 겹치지 않는 새로운 주제로 쓰세요.
 2. 여행·일상 실생활 영어 (situation, eng, pron, meaning, dialogue):
    - 해외여행(공항, 호텔, 카페, 식당, 쇼핑, 길 묻기, 사진 부탁 등)이나 일상 대화에서 바로 써먹을 수 있는 자연스러운 영어 1문장을 고르세요.
    - pron: 한국인이 소리 내어 읽기 쉬운 한글 발음 표기 (예: [쿠다이 겟 디스 투 고, 플리즈?])
    - meaning: 자연스러운 우리말 뜻
-   - dialogue: A와 B의 짧은 2줄 실전 대화 (영어 + 괄호 안 우리말 해석, 줄바꿈은 \n 사용)
+   - dialogue: A와 B의 짧은 2줄 실전 대화 (영어 + 괄호 안 우리말 해석, 줄바꿈은 \\n 사용)
 
 반드시 아래 JSON 스키마만 출력하세요 (마크다운 코드블록 없이 순수 JSON만 출력):
 {{
   "title": "아침글 제목",
-  "body": "첫째 문단\n\n둘째 문단",
+  "body": "첫째 문단\\n\\n둘째 문단",
   "closing": "따뜻한 맺음말 한 줄",
   "situation": "상황 (예: 카페 · 주문하기)",
   "eng": "영어 한 문장",
   "pron": "[한글 발음]",
   "meaning": "우리말 뜻",
-  "dialogue": "A: 영어 (우리말)\nB: 영어 (우리말)"
+  "dialogue": "A: 영어 (우리말)\\nB: 영어 (우리말)"
 }}
 """
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -59,33 +84,44 @@ def generate_with_gemini(existing_titles):
         }
     }
 
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
+    last_error = None
+    for model_name in get_candidate_models(api_key):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                res_data = json.loads(resp.read().decode("utf-8"))
+            print("Used model:", model_name)
+            raw_text = res_data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            if raw_text.startswith("```"):
+                raw_text = raw_text.strip("`").replace("json", "", 1).strip()
+            item = json.loads(raw_text)
+            return {
+                "id": int(now_kst.timestamp()),
+                "date": today_str,
+                "title": item.get("title", "오늘의 아침 이야기"),
+                "body": item.get("body", ""),
+                "closing": item.get("closing", "오늘도 평안한 하루 보내세요."),
+                "situation": item.get("situation", "여행 · 일상 회화"),
+                "eng": item.get("eng", "Have a wonderful day!"),
+                "pron": item.get("pron", "[해브 어 원더풀 데이!]"),
+                "meaning": item.get("meaning", "오늘 멋진 하루 보내세요!"),
+                "dialogue": item.get("dialogue", "")
+            }
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")
+            print(f"Model {model_name} HTTP {e.code}: {err_body[:200]}")
+            last_error = e
+            if e.code == 404:
+                continue
+            raise
 
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        res_data = json.loads(resp.read().decode("utf-8"))
-
-    raw_text = res_data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    if raw_text.startswith("```"):
-        raw_text = raw_text.strip("`").replace("json", "", 1).strip()
-
-    item = json.loads(raw_text)
-    return {
-        "id": int(now_kst.timestamp()),
-        "date": today_str,
-        "title": item.get("title", "오늘의 아침 이야기"),
-        "body": item.get("body", ""),
-        "closing": item.get("closing", "오늘도 평안한 하루 보내세요."),
-        "situation": item.get("situation", "여행 · 일상 회화"),
-        "eng": item.get("eng", "Have a wonderful day!"),
-        "pron": item.get("pron", "[해브 어 원더풀 데이!]"),
-        "meaning": item.get("meaning", "오늘 멋진 하루 보내세요!"),
-        "dialogue": item.get("dialogue", "")
-    }
+    raise last_error or RuntimeError("사용 가능한 Gemini 모델을 찾지 못했습니다.")
 
 def send_telegram_if_configured(letter):
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -95,18 +131,18 @@ def send_telegram_if_configured(letter):
         return
 
     text = (
-        f"🌅 [하루편지 · {letter['date']}]\n\n"
-        f"■ {letter['title']}\n\n"
-        f"{letter['body']}\n\n"
-        f"✈️ 오늘의 여행·일상 영어 ({letter['situation']})\n"
-        f"• {letter['eng']}\n"
-        f"• {letter['pron']}\n"
+        f"🌅 [하루편지 · {letter['date']}]\\n\\n"
+        f"■ {letter['title']}\\n\\n"
+        f"{letter['body']}\\n\\n"
+        f"✈️ 오늘의 여행·일상 영어 ({letter['situation']})\\n"
+        f"• {letter['eng']}\\n"
+        f"• {letter['pron']}\\n"
         f"• {letter['meaning']}"
     )
     if site_url:
-        text += f"\n\n🔊 원어민 발음 듣기 & 보관함:\n{site_url}"
+        text += f"\\n\\n🔊 원어민 발음 듣기 & 보관함:\\n{site_url}"
 
-    tg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+    tg_url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){bot_token}/sendMessage"
     tg_payload = json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8")
     req = urllib.request.Request(tg_url, data=tg_payload, headers={"Content-Type": "application/json"}, method="POST")
     try:
