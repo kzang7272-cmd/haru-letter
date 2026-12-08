@@ -9,7 +9,6 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 LETTERS_PATH = ROOT_DIR / "letters.json"
 KST = timezone(timedelta(hours=9))
 
-# 기본 위치: 경주 (원하시면 깃허브 Secrets의 WEATHER_LAT, WEATHER_LON으로 변경 가능)
 DEFAULT_LAT = "35.8562"
 DEFAULT_LON = "129.2247"
 DEFAULT_CITY = "경주"
@@ -97,19 +96,23 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
 오늘은 {date_str}입니다.
 실제 아침 날씨 정보: [{weather_info}]
 
-위 실제 날짜와 날씨 분위기를 자연스럽게 녹여서 한국어 아침 편지 1편과 여행/일상 영어 1문장을 만들어 주세요.
-주의사항:
-- 실제 날씨와 모순되는 표현(예: 비가 오는데 맑은 햇살이나 서리 이야기 등)은 절대 쓰지 마세요.
-- 지명(도시 이름)을 본문에 억지로 직접 언급하지 말고, 날씨와 계절의 감각만 자연스럽게 담아주세요.
-- 반드시 순수 JSON 객체 1개만 반환하세요(마크다운 코드블록 없이).
+위 날짜와 실제 날씨 분위기를 담아 한국어 아침 편지 1편을 쓰고, 그 편지의 여운·감정과 자연스럽게 이어지는 짧은 영어 한 문장을 만들어 주세요.
+
+중요 규칙:
+1. 실제 날씨와 모순되는 묘사(예: 비가 오는데 맑은 햇살, 서리 등)는 절대 쓰지 마세요.
+2. 지명(도시 이름)은 본문에 직접 쓰지 말고, 날씨와 계절의 감각만 자연스럽게 녹여주세요.
+3. 영어 문장은 '카페 주문', '길 묻기', '공항 체크인' 같은 딱딱한 실용 회화를 피하세요. 대신 위 편지 글의 핵심 메시지나 따뜻한 감성을 일상에서 그대로 담백하게 건넬 수 있는 짧은 영어 문장(6~11단어 내외)으로 작성하세요.
+4. situation 항목에는 딱딱한 장소명 대신 편지와 연결되는 짧은 테마를 적으세요 (예: "오늘의 마음 · 여유", "비 오는 아침 · 다독임", "하루의 시작 · 응원").
+5. dialogue 항목은 위 영어 문장을 써서 가족·친구·여행 동행과 따뜻하게 주고받는 짧은 두 줄 대화로 작성하세요.
+6. 반드시 순수 JSON 객체 1개만 반환하세요(마크다운 코드블록 없이).
 
 키 형식:
 {{
   "title": "짧고 따뜻한 아침 글 제목",
   "body": "2~3문단 분량의 명언/시/짧은 에세이 (문단 사이는 \\n\\n)",
   "closing": "한 줄 맺음말",
-  "situation": "여행 또는 일상 상황 (예: 카페 · 비 오는 날 주문)",
-  "eng": "자연스러운 짧은 영어 문장",
+  "situation": "오늘의 마음 · 키워드",
+  "eng": "편지의 여운과 어울리는 따뜻한 짧은 영어 문장",
   "pron": "[한글 발음 표기]",
   "meaning": "자연스러운 한국어 뜻",
   "dialogue": "A: 영어\\nB: 영어 (괄호 안에 한글 뜻)"
@@ -142,13 +145,13 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
         "id": numeric_id,
         "date": date_str,
         "weather": weather_info,
-        "title": str(parsed.get("title", "오늘의 아침편지")).strip(),
+        "title": str(parsed.get("title", "오늘의 하루편지")).strip(),
         "body": str(parsed.get("body", "")).strip(),
         "closing": str(parsed.get("closing", "오늘도 평안한 하루 보내세요.")).strip(),
-        "situation": str(parsed.get("situation", "여행 · 일상")).strip(),
-        "eng": str(parsed.get("eng", "Have a great day!")).strip(),
-        "pron": str(parsed.get("pron", "[해브 어 그레이트 데이!]")).strip(),
-        "meaning": str(parsed.get("meaning", "좋은 하루 보내세요!")).strip(),
+        "situation": str(parsed.get("situation", "오늘의 마음 · 여유")).strip(),
+        "eng": str(parsed.get("eng", "Take your time, there's no rush.")).strip(),
+        "pron": str(parsed.get("pron", "[테이크 유어 타임, 데어즈 노 러쉬.]")).strip(),
+        "meaning": str(parsed.get("meaning", "천천히 하세요, 서두를 필요 없어요.")).strip(),
         "dialogue": str(parsed.get("dialogue", "")).strip(),
     }
 
@@ -161,7 +164,7 @@ def send_telegram(token: str, chat_id: str, entry: dict, site_url: str):
     msg = (
         f"☀️ *정원의 하루편지* ({entry['date']})\n"
         f"*{entry['title']}*\n\n"
-        f"✈️ {entry['eng']}\n"
+        f"🌿 {entry['eng']}\n"
         f"{entry['pron']} · {entry['meaning']}"
         f"{link_line}"
     )
@@ -224,6 +227,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-  
-
     
