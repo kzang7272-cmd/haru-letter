@@ -18,11 +18,10 @@ def load_letters():
 
 def get_candidate_models(api_key):
     preferred = [
-        "gemini-4-neon",
-        "gemini-4-carbon",
-        "gemini-3.1-flash",
-        "gemini-3-flash",
         "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-2.0-flash",
     ]
     try:
         list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
@@ -32,10 +31,12 @@ def get_candidate_models(api_key):
         for m in data.get("models", []):
             methods = m.get("supportedGenerationMethods", [])
             name = m.get("name", "").replace("models/", "")
-            if "generateContent" in methods and "flash" in name or "neon" in name or "carbon" in name:
-                if "image" not in name and "audio" not in name and "tts" not in name:
+            if "generateContent" in methods and "gemini" in name:
+                if not any(x in name for x in ["image", "audio", "tts", "embedding", "aqa", "robotics", "computer"]):
                     available.append(name)
-        for name in available:
+        flash_first = [n for n in available if "flash" in n]
+        others = [n for n in available if "flash" not in n]
+        for name in flash_first + others:
             if name not in preferred:
                 preferred.append(name)
     except Exception as e:
@@ -117,7 +118,7 @@ def generate_with_gemini(existing_titles):
             err_body = e.read().decode("utf-8", errors="ignore")
             print(f"Model {model_name} HTTP {e.code}: {err_body[:200]}")
             last_error = e
-            if e.code == 404:
+            if e.code in (400, 404):
                 continue
             raise
 
@@ -172,3 +173,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+ 
