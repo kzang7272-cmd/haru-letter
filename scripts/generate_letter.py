@@ -96,21 +96,24 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
 오늘은 {date_str}입니다.
 실제 아침 날씨 정보: [{weather_info}]
 
-위 날짜와 실제 날씨 분위기를 담아 한국어 아침 편지 1편을 쓰고, 그 편지의 여운·감정과 자연스럽게 이어지는 짧은 영어 한 문장을 만들어 주세요.
+위 날짜와 실제 날씨 분위기를 담아 부담 없이 읽히는 짧은 한국어 아침 편지 1편, 오늘의 한 줄 명언 1개, 그리고 편지의 여운과 이어지는 짧은 영어 한 문장을 만들어 주세요.
 
 중요 규칙:
-1. 실제 날씨와 모순되는 묘사(예: 비가 오는데 맑은 햇살, 서리 등)는 절대 쓰지 마세요.
-2. 지명(도시 이름)은 본문에 직접 쓰지 말고, 날씨와 계절의 감각만 자연스럽게 녹여주세요.
-3. 영어 문장은 '카페 주문', '길 묻기', '공항 체크인' 같은 딱딱한 실용 회화를 피하세요. 대신 위 편지 글의 핵심 메시지나 따뜻한 감성을 일상에서 그대로 담백하게 건넬 수 있는 짧은 영어 문장(6~11단어 내외)으로 작성하세요.
-4. situation 항목에는 딱딱한 장소명 대신 편지와 연결되는 짧은 테마를 적으세요 (예: "오늘의 마음 · 여유", "비 오는 아침 · 다독임", "하루의 시작 · 응원").
-5. dialogue 항목은 위 영어 문장을 써서 가족·친구·여행 동행과 따뜻하게 주고받는 짧은 두 줄 대화로 작성하세요.
-6. 반드시 순수 JSON 객체 1개만 반환하세요(마크다운 코드블록 없이).
+1. 본문(body)은 길지 않게 **공백 포함 150~220자 내외(짧은 2문단, 총 3~5문장)**로 여백 있게 쓰세요. 출근 직전 30초 안에 다 읽고 여운을 느낄 수 있는 길이여야 합니다.
+2. 본문 안에는 그날의 날씨·계절과 어울리는 **시(詩)의 한 구절이나 동서양 고전(채근담, 논어, 명심보감, 수필 등)의 짧은 인용**을 자연스럽게 녹여 쓰고, 출처를 괄호로 살짝 밝혀주세요. (확실한 고전·시 구절만 인용하고 지어내지 마세요.)
+3. 실제 날씨와 모순되는 묘사(예: 비가 오는데 맑은 햇살, 서리 등)는 절대 쓰지 마세요.
+4. 지명(도시 이름)은 본문에 직접 쓰지 말고, 날씨와 계절의 감각만 자연스럽게 녹여주세요.
+5. quote 항목에는 본문 인용과 겹치지 않는 또 다른 짧은 한 줄 명언을 적고, quoteAuthor에는 "— 인물 또는 출처" 형식으로 적으세요.
+6. 영어 문장은 '카페 주문', '길 묻기' 같은 딱딱한 실용 회화를 피하고, 위 편지의 따뜻한 감성을 일상에서 담백하게 건넬 수 있는 짧은 영어 문장(6~11단어 내외)으로 작성하세요.
+7. 반드시 순수 JSON 객체 1개만 반환하세요(마크다운 코드블록 없이).
 
 키 형식:
 {{
-  "title": "짧고 따뜻한 아침 글 제목",
-  "body": "2~3문단 분량의 명언/시/짧은 에세이 (문단 사이는 \\n\\n)",
-  "closing": "한 줄 맺음말",
+  "title": "짧고 서정적인 아침 글 제목",
+  "body": "시나 고전 인용이 담긴 짧은 2문단 편지 (150~220자 내외, 문단 사이는 \\n\\n)",
+  "closing": "여운을 남기는 한 줄 맺음말",
+  "quote": "오늘의 한 줄 명언",
+  "quoteAuthor": "— 말한 사람 또는 출처",
   "situation": "오늘의 마음 · 키워드",
   "eng": "편지의 여운과 어울리는 따뜻한 짧은 영어 문장",
   "pron": "[한글 발음 표기]",
@@ -148,10 +151,12 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
         "title": str(parsed.get("title", "오늘의 하루편지")).strip(),
         "body": str(parsed.get("body", "")).strip(),
         "closing": str(parsed.get("closing", "오늘도 평안한 하루 보내세요.")).strip(),
+        "quote": str(parsed.get("quote", "천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.")).strip(),
+        "quoteAuthor": str(parsed.get("quoteAuthor", "— 옛 격언")).strip(),
         "situation": str(parsed.get("situation", "오늘의 마음 · 여유")).strip(),
-        "eng": str(parsed.get("eng", "Take your time, there's no rush.")).strip(),
-        "pron": str(parsed.get("pron", "[테이크 유어 타임, 데어즈 노 러쉬.]")).strip(),
-        "meaning": str(parsed.get("meaning", "천천히 하세요, 서두를 필요 없어요.")).strip(),
+        "eng": str(parsed.get("eng", "Take a deep breath and start gently.")).strip(),
+        "pron": str(parsed.get("pron", "[테이크 어 딥 브레스 앤드 스타트 젠틀리.]")).strip(),
+        "meaning": str(parsed.get("meaning", "깊게 숨을 한 번 쉬고 부드럽게 시작해 보세요.")).strip(),
         "dialogue": str(parsed.get("dialogue", "")).strip(),
     }
 
@@ -164,6 +169,7 @@ def send_telegram(token: str, chat_id: str, entry: dict, site_url: str):
     msg = (
         f"☀️ *정원의 하루편지* ({entry['date']})\n"
         f"*{entry['title']}*\n\n"
+        f"✦ \"{entry['quote']}\" {entry['quoteAuthor']}\n\n"
         f"🌿 {entry['eng']}\n"
         f"{entry['pron']} · {entry['meaning']}"
         f"{link_line}"
@@ -227,4 +233,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
