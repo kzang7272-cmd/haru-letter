@@ -473,12 +473,6 @@
   <div class="toast" id="toastBox">저장되었습니다</div>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
     const FALLBACK_LETTERS = [
       {
         id: 1001,
@@ -693,4 +687,7 @@
   </script>
 </body>
 </html>
+
+  
+
     
