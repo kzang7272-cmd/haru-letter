@@ -91,7 +91,7 @@ def save_letters(data):
 
 
 def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
     prompt = f"""
 오늘은 {date_str}입니다.
 실제 아침 날씨 정보: [{weather_info}]
