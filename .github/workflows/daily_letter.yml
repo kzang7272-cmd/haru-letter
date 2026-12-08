@@ -1,0 +1,47 @@
+name: Daily Morning Letter Generator
+
+on:
+  schedule:
+    - cron: '50 23 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Run manually'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate new morning essay & English expression
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
+        run: python scripts/generate_letter.py
+
+      - name: Commit and push updated letters.json
+        run: |
+          git config user.name "HaruLetter Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add letters.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily morning letter"
+            git push
+          else
+            echo "No changes to commit."
+          fi
