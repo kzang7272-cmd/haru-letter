@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>정원의 하루편지 · 아침글 &amp; 여행·일상 영어</title>
-  <meta name="description" content="매일 오전 9시 AI가 배달하는 따뜻한 아침 이야기와 여행·일상 실생활 영어" />
+  <meta name="description" content="매일 오전 9시 배달되는 따뜻한 아침 이야기와 여행·일상 실생활 영어" />
   <meta name="theme-color" content="#1C2736" id="metaThemeColor" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -215,7 +215,7 @@
       border-left: 5px solid var(--navy);
       border-radius: 12px;
       padding: 20px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .eng-top {
@@ -300,77 +300,6 @@
       font-weight: 700;
       color: var(--ink-sub);
       margin-bottom: 4px;
-    }
-
-    /* 클립 제작자용 서랍 */
-    .clip-drawer-wrap {
-      margin-top: 10px;
-    }
-
-    .clip-toggle-btn {
-      width: 100%;
-      background: var(--paper);
-      border: 1px dashed var(--rule);
-      color: var(--ink-sub);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .clip-box {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 8px;
-      font-size: 13.5px;
-    }
-
-    .clip-field {
-      background: var(--bg);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      white-space: pre-line;
-      line-height: 1.6;
-      color: var(--ink);
-    }
-
-    .clip-field-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .clip-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn-clip-copy {
-      background: var(--navy);
-      color: #FAF7F0;
-      border: none;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-clip-copy.sub {
-      background: var(--gold-bg);
-      color: var(--navy);
-      border: 1px solid var(--gold);
     }
 
     .panel {
@@ -472,7 +401,7 @@
   <header class="masthead">
     <div class="masthead-inner">
       <div class="masthead-top">
-        <span class="edition-label">AI MORNING EDITION · 매일 오전 9시 자동 발행</span>
+        <span class="edition-label">MORNING EDITION · 매일 오전 9시 배달</span>
         <button class="font-toggle" id="fontBtn" type="button">글자크기 가+</button>
       </div>
       <div class="masthead-title-row">
@@ -518,32 +447,6 @@
         <div class="mini-chat">
           <div class="mini-chat-head">💬 실전 짧은 대화</div>
           <div id="engDialogue"></div>
-        </div>
-      </section>
-
-      <!-- 제작자용 네이버 클립 대본·해시태그 서랍 -->
-      <section class="clip-drawer-wrap">
-        <button class="clip-toggle-btn" id="clipToggleBtn" type="button">
-          <span>🎬 오늘의 클립 영상 대본·해시태그 보기</span>
-          <span id="clipArrow">▼</span>
-        </button>
-        <div class="clip-box hidden" id="clipBox">
-          <div class="clip-field">
-            <div class="clip-field-label">📌 클립 추천 제목</div>
-            <div id="clipTitleText"></div>
-          </div>
-          <div class="clip-field">
-            <div class="clip-field-label">🎞️ 15~20초 영상 자막 대본</div>
-            <div id="clipScriptText"></div>
-          </div>
-          <div class="clip-field">
-            <div class="clip-field-label">📝 본문 설명 &amp; 해시태그</div>
-            <div id="clipDescTagsText"></div>
-          </div>
-          <div class="clip-btn-row">
-            <button class="btn-clip-copy" id="copyScriptBtn" type="button">📋 제목+자막대본 복사</button>
-            <button class="btn-clip-copy sub" id="copyDescBtn" type="button">🏷️ 설명+해시태그 복사</button>
-          </div>
         </div>
       </section>
     </div>
@@ -615,30 +518,6 @@
       window._tTimer = setTimeout(() => { box.style.display = 'none'; }, 2400);
     }
 
-    function copyText(text, successMsg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch {
-        showToast('복사에 실패했어요. 길게 눌러 복사해 주세요.');
-      }
-      document.body.removeChild(ta);
-    }
-
     function applyFontScale() {
       document.documentElement.style.setProperty('--font-scale', fontScale);
     }
@@ -674,18 +553,6 @@
       letters = FALLBACK_LETTERS;
     }
 
-    function getClipData(item) {
-      const closing = item.closing || '오늘도 평안한 하루 보내세요.';
-      const clipTitle = item.clip_title || `오늘 아침 한 문장 · ${item.title}`;
-      const clipScript = item.clip_script ||
-        `[0~3초] ${closing}\n[4~12초] ${item.eng}\n${item.pron}\n(${item.meaning})\n[13~18초] 저장해 두고 여행 갈 때 바로 써보세요!`;
-      const clipDesc = item.clip_desc ||
-        `매일 아침 9시, 따뜻한 아침 이야기와 실생활 여행 영어 한 문장을 배달합니다.\n🔊 원어민 발음 듣기와 오늘의 편지 전문은 프로필 링크 '정원의 하루편지'에서 무료로 보실 수 있어요!`;
-      const clipTags = item.clip_tags ||
-        `#정원의하루편지 #하루편지 #아침편지 #여행영어 #생활영어 #영어회화 #좋은글 #오늘의영어`;
-      return { clipTitle, clipScript, clipDesc, clipTags };
-    }
-
     function renderCurrent() {
       if (!letters.length) return;
       const item = letters[currentIndex];
@@ -708,37 +575,12 @@
       document.getElementById('engMeaning').textContent = item.meaning;
       document.getElementById('engDialogue').innerHTML = (item.dialogue || '').replace(/\n/g, '<br>');
 
-      const clip = getClipData(item);
-      document.getElementById('clipTitleText').textContent = clip.clipTitle;
-      document.getElementById('clipScriptText').textContent = clip.clipScript;
-      document.getElementById('clipDescTagsText').textContent = `${clip.clipDesc}\n\n${clip.clipTags}`;
-
       const bms = getBookmarks();
       const bmBtn = document.getElementById('bookmarkBtn');
       const isSaved = bms.includes(item.id);
       bmBtn.classList.toggle('saved', isSaved);
       bmBtn.textContent = isSaved ? '🔖 담아둠' : '🔖 담아두기';
     }
-
-    document.getElementById('clipToggleBtn').addEventListener('click', () => {
-      const box = document.getElementById('clipBox');
-      const isHidden = box.classList.toggle('hidden');
-      document.getElementById('clipArrow').textContent = isHidden ? '▼' : '▲';
-    });
-
-    document.getElementById('copyScriptBtn').addEventListener('click', () => {
-      const item = letters[currentIndex];
-      if (!item) return;
-      const clip = getClipData(item);
-      copyText(`[클립 제목]\n${clip.clipTitle}\n\n[15초 자막 대본]\n${clip.clipScript}`, '제목과 자막 대본을 복사했어요!');
-    });
-
-    document.getElementById('copyDescBtn').addEventListener('click', () => {
-      const item = letters[currentIndex];
-      if (!item) return;
-      const clip = getClipData(item);
-      copyText(`${clip.clipDesc}\n\n${clip.clipTags}`, '설명글과 해시태그를 복사했어요!');
-    });
 
     document.getElementById('prevBtn').addEventListener('click', () => {
       if (currentIndex < letters.length - 1) {
@@ -851,4 +693,4 @@
   </script>
 </body>
 </html>
- 
+    
