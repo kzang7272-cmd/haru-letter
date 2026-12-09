@@ -212,4 +212,85 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
         "body": str(parsed.get("body", "")).strip(),
         "closing": str(parsed.get("closing", "오늘도 평안한 하루 보내세요.")).strip(),
         "quote": str(parsed.get("quote", "작은 걸음이라도 멈추지 않는 사람은 결국 제 길에 닿는다.")).strip(),
-        "quoteAuthor": str(parsed.get("quoteAuthor", "— 오늘의 사
+        "quoteAuthor": str(parsed.get("quoteAuthor", "— 오늘의 사색")).strip(),
+        "situation": str(parsed.get("situation", "오늘의 마음 · 여유")).strip(),
+        "eng": str(parsed.get("eng", "I move at my own steady pace today.")).strip(),
+        "pron": str(parsed.get("pron", "[아이 무브 앳 마이 오운 스테디 페이스 투데이.]")).strip(),
+        "meaning": str(parsed.get("meaning", "오늘 나는 나만의 꾸준한 걸음걸이로 나아갑니다.")).strip(),
+        "dialogue": str(parsed.get("dialogue", "")).strip(),
+    }
+
+
+def send_telegram(token: str, chat_id: str, entry: dict, site_url: str):
+    if not token or not chat_id:
+        return
+
+    link_line = f"\n👉 편지 열기: {site_url}" if site_url else ""
+    msg = (
+        f"☀️ *정원의 하루편지* ({entry['date']})\n"
+        f"*{entry['title']}*\n\n"
+        f"✦ \"{entry['quote']}\" {entry['quoteAuthor']}\n\n"
+        f"🌿 {entry['eng']}\n"
+        f"{entry['pron']} · {entry['meaning']}"
+        f"{link_line}"
+    )
+
+    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){token}/sendMessage"
+    payload = {
+        "chat_id": chat_id,
+        "text": msg,
+        "parse_mode": "Markdown",
+        "disable_web_page_preview": False,
+    }
+
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        resp.read()
+
+
+def main():
+    today_str = datetime.now(KST).strftime("%Y-%m-%d")
+    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    site_url = os.getenv("SITE_URL", "").strip()
+
+    letters = load_letters()
+    existing_idx = next((i for i, item in enumerate(letters) if item.get("date") == today_str), None)
+
+    if existing_idx is not None and not force_run:
+        print(f"Entry for {today_str} already exists. Skipping.")
+        return
+
+    weather_info = get_current_weather()
+    print(f"Fetched weather: {weather_info}")
+
+    if not api_key:
+        print("GEMINI_API_KEY is missing; using curated fallback entry.")
+        new_entry = build_fallback_entry(today_str, weather_info)
+    else:
+        new_entry = generate_with_gemini(api_key, today_str, weather_info)
+
+    if existing_idx is not None:
+        letters[existing_idx] = new_entry
+    else:
+        letters.insert(0, new_entry)
+
+    save_letters(letters)
+    print(f"Saved letter for {today_str}: {new_entry['title']}")
+
+    try:
+        send_telegram(tg_token, tg_chat_id, new_entry, site_url)
+        print("Telegram notification sent.")
+    except urllib.error.URLError as e:
+        print(f"Telegram send failed (non-fatal): {e}")
+
+
+if __name__ == "__main__":
+    main()
