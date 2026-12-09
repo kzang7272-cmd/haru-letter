@@ -2,455 +2,758 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>정원의 하루편지</title>
-  <meta name="description" content="정원의 하루편지" />
-  <meta name="theme-color" content="#1C2736" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="정원의 하루편지" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-paper: #FAF7F0;
-      --bg-card: #FFFDF9;
-      --bg-soft: #F1EDE2;
-      --bg-accent-soft: #EBF1EC;
-      --ink-main: #1C2736;
-      --ink-sub: #4F5D6B;
-      --ink-muted: #7C8793;
-      --sage: #3F624D;
-      --sage-deep: #2D4938;
-      --navy: #1C2736;
-      --gold: #B68A44;
-      --border: #E3DDD0;
-      --shadow: 0 10px 28px rgba(28, 39, 54, 0.06);
+      --bg-page: #eef3ec;
+      --bg-card: #ffffff;
+      --bg-soft: #f5f8f3;
+      --bg-amber: #fff7ed;
+      --bg-sage-tint: #eef5ee;
+      --text-main: #1b2a21;
+      --text-sub: #4b5d52;
+      --text-muted: #728479;
+      --forest: #24523b;
+      --forest-deep: #183b2a;
+      --sage: #4a7c5e;
+      --sage-soft: #dfece3;
+      --terracotta: #c85a32;
+      --terracotta-soft: #fdebe4;
+      --amber: #b4691e;
+      --border: #d7e2d9;
+      --shadow: 0 10px 28px rgba(24, 59, 42, 0.06);
       --font-scale: 1;
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 11px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg-paper); color: var(--ink-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      line-height: 1.65; overflow-x: hidden;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    body.font-lg { --font-scale: 1.12; }
-    body.font-xl { --font-scale: 1.24; }
-    .app-shell { max-width: 680px; margin: 0 auto; min-height: 100vh; padding: 18px 16px 48px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .brand-wrap { display: flex; flex-direction: column; }
-    .brand-eyebrow { font-size: 11px; letter-spacing: 0.08em; color: var(--sage); font-weight: 700; }
-    .brand-title { margin: 0; font-size: calc(22px * var(--font-scale)); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .chip-btn {
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-main);
-      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+
+    body {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(200, 90, 50, 0.08), transparent 42%),
+        radial-gradient(circle at top left, rgba(74, 124, 94, 0.14), transparent 48%),
+        var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
     }
-    .chip-btn:hover { border-color: var(--sage); background: var(--bg-accent-soft); }
-    .date-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .date-nav-btn {
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-main);
-      border-radius: 10px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+
+    .app-wrap {
+      max-width: 680px;
+      margin: 0 auto;
     }
-    .date-nav-btn:disabled { opacity: 0.4; cursor: default; }
-    .date-label { font-size: 13.5px; font-weight: 700; color: var(--ink-sub); }
+
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      font-family: "Gowun Batang", serif;
+      font-size: calc(30px * var(--font-scale));
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--forest-deep);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 8px rgba(24, 59, 42, 0.04);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--forest);
+      background: var(--sage-soft);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(24, 59, 42, 0.04);
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--forest-deep);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .date-display {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      letter-spacing: 0.02em;
+    }
+
     .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 22px 20px; box-shadow: var(--shadow); margin-bottom: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 24px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
-    .letter-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .badge-sage { background: var(--bg-accent-soft); color: var(--sage-deep); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+
+    .letter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .situation-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sage-soft);
+      color: var(--forest-deep);
+      border: 1px solid #c6dacb;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
     .bookmark-btn {
-      border: 1px solid var(--border); background: var(--bg-paper); color: var(--ink-sub);
-      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid #f0c9ba;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .bookmark-btn.saved { background: #FFF4DC; border-color: #E2BE78; color: #8A5A12; }
-    .letter-title { margin: 4px 0 14px; font-size: calc(20px * var(--font-scale)); font-weight: 800; line-height: 1.4; color: var(--navy); }
-    .letter-body p { margin: 0 0 14px; font-size: calc(16px * var(--font-scale)); line-height: calc(28px * var(--font-scale)); color: var(--ink-main); word-break: keep-all; }
-    .letter-closing { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: calc(14.5px * var(--font-scale)); font-style: italic; color: var(--sage-deep); font-weight: 600; }
+
+    .bookmark-btn:hover,
+    .bookmark-btn.saved {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .letter-title {
+      font-family: "Gowun Batang", serif;
+      font-size: calc(23px * var(--font-scale));
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .letter-body p {
+      font-size: calc(16px * var(--font-scale));
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px dashed #cfe0d4;
+      margin: 18px 0 14px;
+    }
+
+    .letter-closing {
+      font-family: "Gowun Batang", serif;
+      font-style: italic;
+      font-size: calc(14.5px * var(--font-scale));
+      color: var(--forest);
+      font-weight: 700;
+    }
+
     .quote-card {
-      background: #FBF8F1; border: 1px solid #E7DFC8; border-left: 4px solid var(--gold);
-      border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(182, 138, 68, 0.06);
+      background: linear-gradient(135deg, #fffaf2 0%, var(--bg-amber) 100%);
+      border: 1px solid #f2d4ae;
+      border-left: 5px solid var(--terracotta);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(180, 105, 30, 0.08);
     }
-    .quote-label { font-size: 11.5px; font-weight: 800; color: #8E682A; letter-spacing: 0.04em; margin-bottom: 6px; display: block; }
-    .quote-text { margin: 0 0 6px; font-size: calc(15.5px * var(--font-scale)); font-weight: 700; color: var(--navy); line-height: 1.55; word-break: keep-all; }
-    .quote-author { font-size: calc(12.5px * var(--font-scale)); color: var(--ink-sub); font-weight: 600; }
+
+    .quote-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .quote-text {
+      font-family: "Gowun Batang", serif;
+      font-size: calc(17.5px * var(--font-scale));
+      font-weight: 700;
+      color: #2b1d12;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .quote-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
     .english-card {
-      background: #F6F8F5; border: 1px solid #DCE5DC;
-      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-sage-tint) 100%);
+      border: 1px solid #c7dccd;
+      border-top: 4px solid var(--forest);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
     }
-    .english-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .english-tag { font-size: 12px; font-weight: 700; color: var(--sage-deep); background: #E4EDE5; padding: 4px 10px; border-radius: 999px; }
-    .english-sentence { font-size: calc(18px * var(--font-scale)); font-weight: 800; color: var(--navy); line-height: 1.45; margin: 8px 0 6px; }
-    .english-pron { font-size: calc(13.5px * var(--font-scale)); color: var(--sage); font-weight: 600; margin-bottom: 4px; }
-    .english-meaning { font-size: calc(15px * var(--font-scale)); color: var(--ink-main); font-weight: 600; margin-bottom: 14px; }
-    .audio-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .audio-btn {
-      border: none; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+
+    .eng-tag {
+      display: inline-block;
+      background: var(--forest);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
-    .audio-btn.normal { background: var(--navy); color: #fff; }
-    .audio-btn.slow { background: var(--sage); color: #fff; }
-    .dialogue-box {
-      background: #fff; border: 1px solid #E1E7E1; border-radius: var(--radius-sm);
-      padding: 12px 14px; font-size: calc(13.5px * var(--font-scale)); color: var(--ink-sub); white-space: pre-line; line-height: 1.6;
+
+    .eng-sentence {
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.45;
+      margin-bottom: 6px;
     }
-    .bottom-bar { display: flex; justify-content: center; padding-top: 4px; }
-    .alarm-trigger-btn {
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-sub);
-      border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+
+    .eng-pron {
+      font-size: calc(14px * var(--font-scale));
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 6px;
     }
-    .alarm-trigger-btn:hover { border-color: var(--sage); color: var(--navy); }
-    .sheet-backdrop {
-      position: fixed; inset: 0; background: rgba(16, 24, 34, 0.45);
-      display: none; align-items: flex-end; justify-content: center; z-index: 999;
+
+    .eng-meaning {
+      font-size: calc(15px * var(--font-scale));
+      color: var(--text-sub);
+      margin-bottom: 16px;
     }
-    .sheet-backdrop.open { display: flex; }
-    .sheet-panel {
-      background: var(--bg-card); width: 100%; max-width: 680px; max-height: 78vh; overflow-y: auto;
-      border-radius: 24px 24px 0 0; padding: 20px 18px 28px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
+
+    .audio-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .sheet-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); }
-    .sheet-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-sub); }
-    .time-input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .time-input-row input[type="time"] {
-      padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
-      font-size: 15px; font-weight: 700; color: var(--navy); background: var(--bg-paper);
-    }
-    .sheet-actions { display: flex; gap: 8px; justify-content: flex-end; }
-    .btn-secondary {
-      border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-main);
-      border-radius: 11px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
+
     .btn-primary {
-      border: none; background: var(--sage); color: #fff;
-      border-radius: 11px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      border: 0;
+      background: var(--forest);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.16s ease;
     }
-    .archive-list { display: flex; flex-direction: column; gap: 9px; }
-    .archive-item {
-      background: var(--bg-paper); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 13px 15px; cursor: pointer; text-align: left; width: 100%;
+
+    .btn-primary:hover {
+      background: var(--forest-deep);
     }
-    .archive-item:hover { border-color: var(--sage); }
-    .archive-date { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
-    .archive-title { font-size: 15px; font-weight: 800; color: var(--navy); margin: 2px 0; }
-    .archive-eng { font-size: 12.5px; color: var(--sage-deep); }
-    .empty-state { text-align: center; padding: 28px 12px; color: var(--ink-muted); font-size: 13.5px; }
-    .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
-      background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s ease;
-      z-index: 2000; max-width: 90vw; text-align: center;
+
+    .btn-secondary {
+      border: 1px solid var(--forest);
+      background: var(--sage-soft);
+      color: var(--forest-deep);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .btn-secondary:hover {
+      background: #cde0d2;
+    }
+
+    .dialogue-box {
+      background: #ffffff;
+      border: 1px solid #d5e4d9;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: calc(14px * var(--font-scale));
+      color: var(--text-main);
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .bottom-alarm-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .alarm-btn {
+      border: 1px solid #e7b8a6;
+      background: #ffffff;
+      color: var(--terracotta);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(200, 90, 50, 0.12);
+      transition: all 0.16s ease;
+    }
+
+    .alarm-btn:hover {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 33, 24, 0.42);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 78vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 22px 22px 32px;
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--forest-deep);
+    }
+
+    .close-btn {
+      border: 0;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .saved-item {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .saved-item-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .saved-item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      margin-top: 2px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      margin: auto;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      color: var(--forest-deep);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .modal-box input[type="time"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-wrap">
-        <span class="brand-eyebrow">JUNGWON'S DAILY LETTER</span>
+  <div class="app-wrap">
+    <header class="top-header">
+      <div>
+        <div class="eyebrow">JUNGWON'S DAILY LETTER</div>
         <h1 class="brand-title">정원의 하루편지</h1>
       </div>
-      <div class="top-actions">
-        <button class="chip-btn" type="button" onclick="openSavedSheet()">★ 보관함</button>
-        <button class="chip-btn" id="fontSizeBtn" type="button" onclick="cycleFontSize()">가+ 글자크기</button>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="openArchiveBtn">★ 보관함</button>
+        <button type="button" class="pill-btn" id="fontSizeBtn">가++ 크게</button>
       </div>
     </header>
 
-    <div class="date-bar">
-      <button class="date-nav-btn" id="prevBtn" type="button" onclick="stepLetter(1)">← 이전 글</button>
-      <span class="date-label" id="currentDateLabel">2026-12-09</span>
-      <button class="date-nav-btn" id="nextBtn" type="button" onclick="stepLetter(-1)">다음 글 →</button>
-    </div>
+    <nav class="nav-bar" aria-label="날짜 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전 글</button>
+      <div class="date-display" id="currentDateText">불러오는 중...</div>
+      <button type="button" class="nav-btn" id="nextBtn">다음 글 →</button>
+    </nav>
 
-    <article class="card">
-      <div class="letter-meta">
-        <span class="badge-sage" id="letterTheme">오늘의 마음 · 차분한 시작</span>
-        <button class="bookmark-btn" id="bookmarkBtn" type="button" onclick="toggleBookmark()">🔖 담아두기</button>
-      </div>
-      <h2 class="letter-title" id="letterTitle">겨울 아침, 걸음을 고르는 시간</h2>
-      <div class="letter-body" id="letterBody">
-        <p>“서두르지 말라. 길은 이미 그곳에 있다.”(고전 산문 구절) 차가운 공기 속에서도 숨을 고르며 한 걸음씩 내딛습니다.</p>
-        <p>오늘 해야 할 일들이 많아도 마음을 앞세우지 않고, 눈앞의 한 가지부터 조용히 매듭지어 봅니다.</p>
-      </div>
-      <div class="letter-closing" id="letterClosing">오늘도 나만의 속도로 맑게 걸어가시길 바랍니다.</div>
-    </article>
+    <main>
+      <article class="card">
+        <div class="letter-meta">
+          <span class="situation-badge" id="situationBadge">오늘의 아침</span>
+          <button type="button" class="bookmark-btn" id="bookmarkBtn">🔖 담아두기</button>
+        </div>
+        <h2 class="letter-title" id="letterTitle"></h2>
+        <div class="letter-body" id="letterBody"></div>
+        <hr class="divider" />
+        <p class="letter-closing" id="letterClosing"></p>
+      </article>
 
-    <aside class="quote-card" aria-label="오늘의 한 줄 명언">
-      <span class="quote-label">✦ 오늘의 한 줄 명언</span>
-      <p class="quote-text" id="quoteText">작은 걸음이라도 멈추지 않는 사람은 결국 제 길에 닿는다.</p>
-      <div class="quote-author" id="quoteAuthor">— 오늘의 사색</div>
-    </aside>
+      <section class="quote-card" aria-label="오늘의 한 줄 명언">
+        <div class="quote-label">✦ 오늘의 한 줄 명언</div>
+        <p class="quote-text" id="quoteText"></p>
+        <div class="quote-author" id="quoteAuthor"></div>
+      </section>
 
-    <section class="english-card" aria-label="오늘의 한 줄 영어">
-      <div class="english-header">
-        <span class="english-tag">편지와 이어지는 한 줄 영어</span>
-      </div>
-      <div class="english-sentence" id="engSentence">I move at my own steady pace today.</div>
-      <div class="english-pron" id="engPron">[아이 무브 앳 마이 오운 스테디 페이스 투데이.]</div>
-      <div class="english-meaning" id="engMeaning">오늘 나는 나만의 꾸준한 걸음걸이로 나아갑니다.</div>
-      <div class="audio-controls">
-        <button class="audio-btn normal" type="button" onclick="speakEnglish(1.0)">🔊 원어민 발음 듣기</button>
-        <button class="audio-btn slow" type="button" onclick="speakEnglish(0.72)">🐢 천천히 듣기</button>
-      </div>
-      <div class="dialogue-box" id="engDialogue">A: A lot on your plate this morning? (오늘 아침 할 일이 많으신가요?)
-B: I move at my own steady pace today. (오늘 나는 나만의 꾸준한 걸음걸이로 가려구요.)</div>
-    </section>
+      <section class="english-card" aria-label="편지와 이어지는 한 줄 영어">
+        <span class="eng-tag">편지와 이어지는 한 줄 영어</span>
+        <div class="eng-sentence" id="engSentence"></div>
+        <div class="eng-pron" id="engPron"></div>
+        <div class="eng-meaning" id="engMeaning"></div>
 
-    <footer class="bottom-bar">
-      <button class="alarm-trigger-btn" type="button" onclick="openAlarmSheet()">⏰ 알람 설정</button>
-    </footer>
-  </div>
+        <div class="audio-row">
+          <button type="button" class="btn-primary" id="playNormalBtn">🔊 원어민 발음 듣기</button>
+          <button type="button" class="btn-secondary" id="playSlowBtn">🐢 천천히 듣기</button>
+        </div>
 
-  <div class="sheet-backdrop" id="alarmSheet" onclick="backdropClose(event, 'alarmSheet')">
-    <div class="sheet-panel" onclick="event.stopPropagation()">
-      <div class="sheet-header">
-        <h3 class="sheet-title">⏰ 알람 시간 설정</h3>
-      </div>
-      <p class="sheet-desc">
-        원하시는 알람 시각을 기록해 둘 수 있습니다. 실제 소리로 울리게 하려면 휴대폰 기본 알람 앱에도 같은 시각으로 맞춰두세요.
-      </p>
-      <div class="time-input-row">
-        <label for="alarmTimeInput" style="font-size:13.5px;font-weight:700;">알람 시각:</label>
-        <input type="time" id="alarmTimeInput" value="08:45" />
-      </div>
-      <div class="sheet-actions">
-        <button class="btn-secondary" type="button" onclick="closeSheet('alarmSheet')">닫기</button>
-        <button class="btn-primary" type="button" onclick="saveAlarmTime()">저장하기</button>
-      </div>
+        <div class="dialogue-box" id="dialogueBox"></div>
+      </section>
+    </main>
+
+    <div class="bottom-alarm-wrap">
+      <button type="button" class="alarm-btn" id="openAlarmBtn">⏰ 알람 설정</button>
     </div>
   </div>
 
-  <div class="sheet-backdrop" id="savedSheet" onclick="backdropClose(event, 'savedSheet')">
-    <div class="sheet-panel" onclick="event.stopPropagation()">
-      <div class="sheet-header">
-        <h3 class="sheet-title">★ 담아둔 편지 보관함</h3>
-        <button class="btn-secondary" type="button" onclick="closeSheet('savedSheet')">닫기</button>
+  <!-- 보관함 시트 -->
+  <div class="sheet-backdrop" id="archiveSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">★ 담아둔 편지 보관함</div>
+        <button type="button" class="close-btn" id="closeArchiveBtn">닫기</button>
       </div>
-      <div class="archive-list" id="savedList"></div>
+      <div id="archiveList"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- 알람 설정 모달 -->
+  <div class="sheet-backdrop" id="alarmModal">
+    <div class="modal-box">
+      <h3>⏰ 아침 편지 알림 시간</h3>
+      <p>매일 아침 편지를 읽고 싶은 시간을 기록해 두세요. (자동 생성은 매일 오전 6시 KST에 진행됩니다.)</p>
+      <input type="time" id="alarmTimeInput" value="06:30" />
+      <div class="modal-actions">
+        <button type="button" class="close-btn" id="closeAlarmBtn">취소</button>
+        <button type="button" class="btn-primary" id="saveAlarmBtn">저장</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const FALLBACK_LETTERS = [
-      {
-        id: 20261209,
-        date: "2026-12-09",
-        title: "겨울 아침, 걸음을 고르는 시간",
-        body: "“서두르지 말라. 길은 이미 그곳에 있다.”(고전 산문 구절) 차가운 공기 속에서도 숨을 고르며 한 걸음씩 내딛습니다.\n\n오늘 해야 할 일들이 많아도 마음을 앞세우지 않고, 눈앞의 한 가지부터 조용히 매듭지어 봅니다.",
-        closing: "오늘도 나만의 속도로 맑게 걸어가시길 바랍니다.",
-        quote: "작은 걸음이라도 멈추지 않는 사람은 결국 제 길에 닿는다.",
-        quoteAuthor: "— 오늘의 사색",
-        situation: "오늘의 마음 · 차분한 시작",
-        eng: "I move at my own steady pace today.",
-        pron: "[아이 무브 앳 마이 오운 스테디 페이스 투데이.]",
-        meaning: "오늘 나는 나만의 꾸준한 걸음걸이로 나아갑니다.",
-        dialogue: "A: A lot on your plate this morning? (오늘 아침 할 일이 많으신가요?)\nB: I move at my own steady pace today. (오늘 나는 나만의 꾸준한 걸음걸이로 가려구요.)"
-      }
-    ];
+    const STORAGE_BOOKMARKS = "jungwon_letter_bookmarks_v1";
+    const STORAGE_ALARM = "jungwon_letter_alarm_v1";
+    const STORAGE_FONT = "jungwon_letter_font_v1";
 
-    const STORAGE_KEYS = {
-      SAVED: "haru_letter_saved_ids_v1",
-      ALARM: "haru_letter_alarm_time_v1",
-      FONT: "haru_letter_font_mode_v1"
-    };
-
-    let letters = FALLBACK_LETTERS.slice();
+    let letters = [];
     let currentIndex = 0;
-    let savedIds = new Set();
-    let alarmTime = "08:45";
-    let fontMode = 0;
+    let isLargeFont = localStorage.getItem(STORAGE_FONT) === "large";
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--font-scale", isLargeFont ? "1.14" : "1");
+      document.getElementById("fontSizeBtn").textContent = isLargeFont ? "가-- 작게" : "가++ 크게";
+      localStorage.setItem(STORAGE_FONT, isLargeFont ? "large" : "normal");
     }
 
-    function getKstTodayStr() {
-      const now = new Date();
-      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-      return kst.toISOString().slice(0, 10);
-    }
-
-    function loadPreferences() {
+    function getBookmarks() {
       try {
-        const rawSaved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED) || "[]");
-        if (Array.isArray(rawSaved)) savedIds = new Set(rawSaved);
-      } catch (e) {}
-      const savedAlarm = localStorage.getItem(STORAGE_KEYS.ALARM);
-      if (savedAlarm && /^\d{2}:\d{2}$/.test(savedAlarm)) alarmTime = savedAlarm;
-      document.getElementById("alarmTimeInput").value = alarmTime;
-      const savedFont = Number(localStorage.getItem(STORAGE_KEYS.FONT) || "0");
-      if ([0, 1, 2].includes(savedFont)) {
-        fontMode = savedFont;
-        applyFontClass();
+        return JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || "[]");
+      } catch {
+        return [];
       }
     }
 
-    function applyFontClass() {
-      document.body.classList.remove("font-lg", "font-xl");
-      if (fontMode === 1) document.body.classList.add("font-lg");
-      if (fontMode === 2) document.body.classList.add("font-xl");
-      const labels = ["가+ 글자크기", "가++ 크게", "가+++ 아주 크게"];
-      document.getElementById("fontSizeBtn").textContent = labels[fontMode];
+    function setBookmarks(list) {
+      localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(list));
     }
 
-    function cycleFontSize() {
-      fontMode = (fontMode + 1) % 3;
-      localStorage.setItem(STORAGE_KEYS.FONT, String(fontMode));
-      applyFontClass();
-      showToast("글자 크기를 조절했어요.");
-    }
-
-    async function loadLettersData() {
-      try {
-        const res = await fetch("./letters.json?t=" + Date.now(), { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) letters = data;
-        }
-      } catch (e) {}
-      const today = getKstTodayStr();
-      const todayIdx = letters.findIndex(item => item.date === today);
-      currentIndex = todayIdx >= 0 ? todayIdx : 0;
-      renderCurrentLetter();
+    function speakEnglish(rate = 1.0) {
+      const text = document.getElementById("engSentence").textContent.trim();
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
     }
 
     function renderCurrentLetter() {
+      if (!letters.length) return;
       const item = letters[currentIndex];
-      if (!item) return;
-      document.getElementById("currentDateLabel").textContent = item.date || "";
-      document.getElementById("letterTheme").textContent = item.situation || "오늘의 마음";
+
+      document.getElementById("currentDateText").textContent = item.date || "";
+      document.getElementById("prevBtn").disabled = currentIndex >= letters.length - 1;
+      document.getElementById("nextBtn").disabled = currentIndex <= 0;
+
+      document.getElementById("situationBadge").textContent = item.situation || "오늘의 아침";
       document.getElementById("letterTitle").textContent = item.title || "";
+
       const bodyEl = document.getElementById("letterBody");
       bodyEl.innerHTML = "";
-      String(item.body || "").split(/\n\n+/).map(p => p.trim()).filter(Boolean).forEach(pText => {
-        const p = document.createElement("p");
-        p.textContent = pText;
-        bodyEl.appendChild(p);
-      });
+      const paragraphs = String(item.body || "")
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean);
+      for (const p of paragraphs) {
+        const el = document.createElement("p");
+        el.textContent = p;
+        bodyEl.appendChild(el);
+      }
+
       document.getElementById("letterClosing").textContent = item.closing || "";
-      document.getElementById("quoteText").textContent = item.quote || "작은 걸음이라도 멈추지 않는 사람은 결국 제 길에 닿는다.";
-      document.getElementById("quoteAuthor").textContent = item.quoteAuthor || "— 오늘의 사색";
+      document.getElementById("quoteText").textContent = item.quote ? `"${item.quote}"` : "";
+      document.getElementById("quoteAuthor").textContent = item.quoteAuthor || "";
+
       document.getElementById("engSentence").textContent = item.eng || "";
       document.getElementById("engPron").textContent = item.pron || "";
       document.getElementById("engMeaning").textContent = item.meaning || "";
-      document.getElementById("engDialogue").textContent = item.dialogue || "";
-      document.getElementById("prevBtn").disabled = currentIndex >= letters.length - 1;
-      document.getElementById("nextBtn").disabled = currentIndex <= 0;
+      document.getElementById("dialogueBox").textContent = item.dialogue || "";
+
+      const bookmarks = getBookmarks();
+      const isSaved = bookmarks.some(b => b.date === item.date);
       const bmBtn = document.getElementById("bookmarkBtn");
-      const isSaved = savedIds.has(item.id);
-      bmBtn.classList.toggle("saved", isSaved);
       bmBtn.textContent = isSaved ? "★ 담아둠" : "🔖 담아두기";
+      bmBtn.classList.toggle("saved", isSaved);
     }
 
-    function stepLetter(delta) {
-      const nextIdx = currentIndex + delta;
-      if (nextIdx >= 0 && nextIdx < letters.length) {
-        currentIndex = nextIdx;
-        renderCurrentLetter();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderArchiveList() {
+      const listEl = document.getElementById("archiveList");
+      const bookmarks = getBookmarks();
+      if (!bookmarks.length) {
+        listEl.innerHTML = '<p style="color:#5a6c61;font-size:14px;">아직 담아둔 편지가 없습니다. 편지 오른쪽 위의 [담아두기]를 눌러보세요.</p>';
+        return;
       }
-    }
 
-    function toggleBookmark() {
-      const item = letters[currentIndex];
-      if (!item) return;
-      if (savedIds.has(item.id)) {
-        savedIds.delete(item.id);
-        showToast("담아둔 글에서 뺐어요.");
-      } else {
-        savedIds.add(item.id);
-        showToast("보관함에 담아두었어요.");
-      }
-      localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify([...savedIds]));
-      renderCurrentLetter();
-    }
-
-    function openSavedSheet() {
-      const savedEl = document.getElementById("savedList");
-      const savedItems = letters.map((item, idx) => ({ item, idx })).filter(({ item }) => savedIds.has(item.id));
-      savedEl.innerHTML = "";
-      if (savedItems.length === 0) {
-        savedEl.innerHTML = '<div class="empty-state">아직 담아둔 글이 없습니다.<br />편지 오른쪽 위의 <strong>담아두기</strong>를 누르면 이곳에 모입니다.</div>';
-      } else {
-        savedItems.forEach(({ item, idx }) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "archive-item";
-          btn.innerHTML = `<div class="archive-date">${item.date || ""} · ${item.meaning || ""}</div><div class="archive-title">${item.title || ""}</div><div class="archive-eng">${item.eng || ""}</div>`;
-          btn.onclick = () => { currentIndex = idx; renderCurrentLetter(); closeSheet("savedSheet"); window.scrollTo({ top: 0, behavior: "smooth" }); };
-          savedEl.appendChild(btn);
-        });
-      }
-      document.getElementById("savedSheet").classList.add("open");
-    }
-
-    function openAlarmSheet() {
-      document.getElementById("alarmTimeInput").value = alarmTime;
-      document.getElementById("alarmSheet").classList.add("open");
-    }
-
-    function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
-    function backdropClose(e, id) { if (e.target.id === id) closeSheet(id); }
-
-    function saveAlarmTime() {
-      const val = document.getElementById("alarmTimeInput").value;
-      if (!val) return;
-      alarmTime = val;
-      localStorage.setItem(STORAGE_KEYS.ALARM, alarmTime);
-      closeSheet("alarmSheet");
-      showToast(`알람 시각을 ${alarmTime}으로 저장했어요.`);
-    }
-
-    function playFallbackAudio(text, rate) {
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(text)}`;
-      const audio = new Audio(url);
-      audio.playbackRate = rate;
-      audio.play().then(() => showToast("🔊 영어 발음을 읽고 있어요...")).catch(() => showToast("소리가 안 나면 ⋮ 메뉴에서 [크롬(Chrome)으로 열기]를 눌러보세요."));
-    }
-
-    function speakEnglish(rate) {
-      const item = letters[currentIndex];
-      if (!item || !item.eng) return;
-      if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
-        try {
-          const synth = window.speechSynthesis;
-          synth.cancel();
-          const utter = new SpeechSynthesisUtterance(item.eng);
-          utter.lang = "en-US";
-          utter.rate = rate;
-          const voices = synth.getVoices();
-          if (voices && voices.length > 0) {
-            const preferred = voices.find(v => v.lang === "en-US" && v.name.includes("Google")) || voices.find(v => v.lang === "en-US") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
-            if (preferred) utter.voice = preferred;
+      listEl.innerHTML = "";
+      bookmarks.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "saved-item";
+        div.innerHTML = `<div class="saved-item-date">${b.date}</div><div class="saved-item-title">${b.title}</div>`;
+        div.addEventListener("click", () => {
+          const foundIdx = letters.findIndex(l => l.date === b.date);
+          if (foundIdx !== -1) {
+            currentIndex = foundIdx;
+            renderCurrentLetter();
           }
-          utter.onstart = () => showToast("🔊 영어 발음을 읽고 있어요...");
-          utter.onerror = () => playFallbackAudio(item.eng, rate);
-          setTimeout(() => { try { synth.speak(utter); } catch (err) { playFallbackAudio(item.eng, rate); } }, 60);
-          return;
-        } catch (e) { playFallbackAudio(item.eng, rate); return; }
+          document.getElementById("archiveSheet").classList.remove("open");
+        });
+        listEl.appendChild(div);
+      });
+    }
+
+    async function initApp() {
+      applyFontScale();
+
+      try {
+        const res = await fetch(`./letters.json?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          letters = data.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+          currentIndex = 0;
+          renderCurrentLetter();
+        }
+      } catch (e) {
+        document.getElementById("letterTitle").textContent = "편지를 불러오지 못했습니다.";
       }
-      playFallbackAudio(item.eng, rate);
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentIndex < letters.length - 1) {
+          currentIndex += 1;
+          renderCurrentLetter();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderCurrentLetter();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("fontSizeBtn").addEventListener("click", () => {
+        isLargeFont = !isLargeFont;
+        applyFontScale();
+      });
+
+      document.getElementById("bookmarkBtn").addEventListener("click", () => {
+        const item = letters[currentIndex];
+        if (!item) return;
+        let bookmarks = getBookmarks();
+        const exists = bookmarks.some(b => b.date === item.date);
+        if (exists) {
+          bookmarks = bookmarks.filter(b => b.date !== item.date);
+        } else {
+          bookmarks.unshift({ date: item.date, title: item.title });
+        }
+        setBookmarks(bookmarks);
+        renderCurrentLetter();
+      });
+
+      document.getElementById("openArchiveBtn").addEventListener("click", () => {
+        renderArchiveList();
+        document.getElementById("archiveSheet").classList.add("open");
+      });
+
+      document.getElementById("closeArchiveBtn").addEventListener("click", () => {
+        document.getElementById("archiveSheet").classList.remove("open");
+      });
+
+      document.getElementById("playNormalBtn").addEventListener("click", () => speakEnglish(1.0));
+      document.getElementById("playSlowBtn").addEventListener("click", () => speakEnglish(0.72));
+
+      document.getElementById("openAlarmBtn").addEventListener("click", () => {
+        const savedTime = localStorage.getItem(STORAGE_ALARM) || "06:30";
+        document.getElementById("alarmTimeInput").value = savedTime;
+        document.getElementById("alarmModal").classList.add("open");
+      });
+
+      document.getElementById("closeAlarmBtn").addEventListener("click", () => {
+        document.getElementById("alarmModal").classList.remove("open");
+      });
+
+      document.getElementById("saveAlarmBtn").addEventListener("click", () => {
+        const val = document.getElementById("alarmTimeInput").value || "06:30";
+        localStorage.setItem(STORAGE_ALARM, val);
+        document.getElementById("alarmModal").classList.remove("open");
+      });
     }
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-
-    loadPreferences();
-    loadLettersData();
+    initApp();
   </script>
 </body>
 </html>
