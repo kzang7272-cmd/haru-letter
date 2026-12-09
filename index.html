@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>정원의 하루편지 · 하루의 글과 한 줄 영어</title>
   <meta name="description" content="정원의 하루편지와 한 줄 명언, 영어" />
-  <meta name="theme-color" content="#1C2736" id="metaThemeColor" />
+  <meta name="theme-color" content="#1C2736" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="정원의 하루편지" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <style>
     :root {
@@ -108,7 +105,6 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.15s ease;
     }
 
     .chip-btn:hover {
@@ -245,4 +241,387 @@
     }
 
     .quote-author {
-      font-size:
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--ink-sub);
+      font-weight: 600;
+    }
+
+    .english-card {
+      background: #F6F8F5;
+      border: 1px solid #DCE5DC;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .english-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .english-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage-deep);
+      background: #E4EDE5;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .english-sentence {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.45;
+      margin: 8px 0 6px;
+    }
+
+    .english-pron {
+      font-size: calc(13.5px * var(--font-scale));
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .english-meaning {
+      font-size: calc(15px * var(--font-scale));
+      color: var(--ink-main);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .audio-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-btn.normal {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .audio-btn.slow {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .dialogue-box {
+      background: #fff;
+      border: 1px solid #E1E7E1;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: calc(13.5px * var(--font-scale));
+      color: var(--ink-sub);
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .alarm-trigger-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-sub);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .alarm-trigger-btn:hover {
+      border-color: var(--sage);
+      color: var(--navy);
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 34, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 680px;
+      max-height: 78vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sheet-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    .time-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .time-input-row input[type="time"] {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg-paper);
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .archive-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .archive-item:hover {
+      border-color: var(--sage);
+    }
+
+    .archive-date {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .archive-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 2px 0;
+    }
+
+    .archive-eng {
+      font-size: 12.5px;
+      color: var(--sage-deep);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 2000;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="brand-eyebrow">JUNGWON'S DAILY LETTER</span>
+        <h1 class="brand-title">정원의 하루편지</h1>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" type="button" onclick="openSavedSheet()">★ 보관함</button>
+        <button class="chip-btn" id="fontSizeBtn" type="button" onclick="cycleFontSize()">가+ 글자크기</button>
+      </div>
+    </header>
+
+    <div class="date-bar">
+      <button class="date-nav-btn" id="prevBtn" type="button" onclick="stepLetter(1)">← 이전 글</button>
+      <span class="date-label" id="currentDateLabel">불러오는 중...</span>
+      <button class="date-nav-btn" id="nextBtn" type="button" onclick="stepLetter(-1)">다음 글 →</button>
+    </div>
+
+    <article class="card">
+      <div class="letter-meta">
+        <span class="badge-sage" id="letterTheme">오늘의 마음</span>
+        <button class="bookmark-btn" id="bookmarkBtn" type="button" onclick="toggleBookmark()">🔖 담아두기</button>
+      </div>
+      <h2 class="letter-title" id="letterTitle"></h2>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-closing" id="letterClosing"></div>
+    </article>
+
+    <aside class="quote-card" aria-label="오늘의 한 줄 명언">
+      <span class="quote-label">✦ 오늘의 한 줄 명언</span>
+      <p class="quote-text" id="quoteText"></p>
+      <div class="quote-author" id="quoteAuthor"></div>
+    </aside>
+
+    <section class="english-card" aria-label="오늘의 한 줄 영어">
+      <div class="english-header">
+        <span class="english-tag">편지와 이어지는 한 줄 영어</span>
+      </div>
+      <div class="english-sentence" id="engSentence"></div>
+      <div class="english-pron" id="engPron"></div>
+      <div class="english-meaning" id="engMeaning"></div>
+
+      <div class="audio-controls">
+        <button class="audio-btn normal" type="button" onclick="speakEnglish(1.0)">🔊 원어민 발음 듣기</button>
+        <button class="audio-btn slow" type="button" onclick="speakEnglish(0.72)">🐢 천천히 듣기</button>
+      </div>
+
+      <div class="dialogue-box" id="engDialogue"></div>
+    </section>
+
+    <footer class="bottom-bar">
+      <button class="alarm-trigger-btn" type="button" onclick="openAlarmSheet()">⏰ 알람 설정</button>
+    </footer>
+  </div>
+
+  <div class="sheet-backdrop" id="alarmSheet" onclick="backdropClose(event, 'alarmSheet')">
+    <div class="sheet-panel" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <h3 class="sheet-title">⏰ 알람 시간 설정</h3>
+      </div>
+      <p class="sheet-desc">
+        원하시는 알람 시각을 기록해 둘 수 있습니다. 실제 소리로 울리게 하려면 휴대폰 기본 알람 앱에도 같은 시각으로 맞춰두세요.
+      </p>
+      <div class="time-input-row">
+        <label for="alarmTimeInput" style="font-size:13.5px;font-weight:700;">알람 시각:</label>
+        <input type="time" id="alarmTimeInput" value="08:45" />
+      </div>
+      <div class="sheet-actions">
+        <button class="btn-secondary" type="button" onclick="closeSheet('alarmSheet')">닫기</button>
+        <button class="btn-primary" type="button" onclick="saveAlarmTime()">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="savedSheet" onclick="backdropClose(event, 'savedSheet')">
+    <div class="sheet-panel" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <h3 class="sheet-title">★ 담아둔 편지 보관함</h3>
+        <button class="btn-secondary" type="button" onclick="closeSheet('savedSheet')">닫기</button>
+      </div>
+      <div class="archive-list" id="savedList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FALLBACK_LETTERS = [
+      {
+        id: 20261209,
+        date: "2026-12-09",
+        title: "하루를 여는 조용한 호흡",
+        body: "오늘 할 일들이 하나둘 머릿속에 떠오르기 전, 의자에 등을 기대고 숨을 한 번 깊게 고릅니다.\n\n모든 일을 서둘러 해치우려 애쓰기보다, 지금 눈앞의 첫걸음을 차분히 떼는 것만으로도 하루의 결은 충분히 단단해집니다.",
+        closing: "차분한 호흡과 함께 오늘 하루를 시작해 보세요.",
+        quote: "천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.",
+        quoteAuthor: "— 옛 격언",
+        situation: "오늘의 마음 · 차분한 시작",
+        eng: "Take a deep breath and start gently.",
+        pron: "[테이크 어 딥 브레스 앤드 스타트 젠틀리.]",
+        meaning: "깊게 숨을 한 번 쉬고 부드럽게 시작해 보세요.",
+        dialogue: "A: Ready for a busy day? (바쁜 하루 준비됐나요?)\nB: Take a deep breath and start gently. (깊게 숨을 한 번 쉬고 부드럽게 시작해 보려고요.)"
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      SAVED: "haru_letter_saved_ids_v1",
+      ALARM
