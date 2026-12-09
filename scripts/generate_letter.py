@@ -14,10 +14,9 @@ DEFAULT_LON = "129.2247"
 DEFAULT_CITY = "경주"
 
 CANDIDATE_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-4-hydrogen",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
 ]
 
 WEATHER_CODE_MAP = {
@@ -214,3 +213,50 @@ def send_telegram(token: str, chat_id: str, entry: dict, site_url: str):
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        resp.read()
+
+
+def main():
+    today_str = datetime.now(KST).strftime("%Y-%m-%d")
+    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    site_url = os.getenv("SITE_URL", "").strip()
+
+    letters = load_letters()
+    existing_idx = next((i for i, item in enumerate(letters) if item.get("date") == today_str), None)
+
+    if existing_idx is not None and not force_run:
+        print(f"Entry for {today_str} already exists. Skipping.")
+        return
+
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is missing.")
+
+    weather_info = get_current_weather()
+    print(f"Fetched weather: {weather_info}")
+
+    new_entry = generate_with_gemini(api_key, today_str, weather_info)
+
+    if existing_idx is not None:
+        letters[existing_idx] = new_entry
+    else:
+        letters.insert(0, new_entry)
+
+    save_letters(letters)
+    print(f"Saved letter for {today_str}: {new_entry['title']}")
+
+    try:
+        send_telegram(tg_token, tg_chat_id, new_entry, site_url)
+        print("Telegram notification sent.")
+    except urllib.error.URLError as e:
+        print(f"Telegram send failed (non-fatal): {e}")
+
+
+if __name__ == "__main__":
+    main()
