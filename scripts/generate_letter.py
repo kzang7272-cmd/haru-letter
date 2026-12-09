@@ -140,7 +140,7 @@ def build_fallback_entry(date_str: str, weather_info: str) -> dict:
         "date": date_str,
         "weather": weather_info,
         "title": "겨울 아침, 마음을 다독이는 첫 호흡",
-        "body": "“멀리 가려면 먼저 제 걸음부터 고르라.”(채근담) 차가운 아침 공기를 마시며 오늘 해야 할 일들을 차분히 내려놓습니다.\n\n서두르지 않아도 괜찮습니다. 지금 눈앞에 놓인 작은 일 하나를 정성껏 매듭짓는 것만으로 하루는 충분히 단단해집니다.",
+        "body": "차가운 아침 공기를 깊게 들이마시며 오늘 해야 할 일들을 차분히 내려놓습니다. 서두르지 않아도 괜찮습니다.\n\n지금 눈앞에 놓인 작은 일 하나를 정성껏 매듭짓는 것만으로 하루는 충분히 단단해집니다.",
         "closing": "오늘도 나만의 호흡으로 평안히 걸어가시길 바랍니다.",
         "quote": "천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.",
         "quoteAuthor": "— 중국 옛 격언",
@@ -161,16 +161,16 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
 
 중요 규칙:
 1. 본문(body)은 길지 않게 공백 포함 150~220자 내외(짧은 2문단, 총 3~5문장)로 여백 있게 쓰세요.
-2. 본문 안에는 날씨·계절과 어울리는 실제 시(詩) 구절이나 동서양 고전(채근담, 논어, 명심보감, 수필 등)의 짧은 인용을 자연스럽게 녹이고, 괄호 안에 실제 책 이름·인물·시인 이름을 정확히 적어주세요. 확실히 아는 구절만 인용하세요.
-3. 실제 날씨와 모순되는 묘사는 절대 쓰지 마세요. 또한 도시 이름이나 기온 숫자(예: 7도, 칠 도, 영하 몇 도, 몇 mm 등 일기예보식 수치)는 본문에 절대 직접 적지 말고, 서늘함·쌀쌀함·촉촉함·포근함 같은 감각으로만 자연스럽게 풀어 쓰세요.
-4. quote에는 본문 인용과 다른 짧은 한 줄 명언을, quoteAuthor에는 "— 실제 인물 또는 출처"를 적으세요.
+2. 본문(body)에는 시인·작가의 시 구절이나 괄호 출처 표기를 절대 넣지 마세요(창작 인용이나 오인용 방지). 오늘의 계절과 날씨 정서가 자연스럽게 스며든 순수 창작 수필 문장으로만 작성하세요.
+3. 실제 날씨와 모순되는 묘사는 절대 쓰지 마세요. 또한 도시 이름이나 기온 숫자(예: 7도, 칠 도, 영하 몇 도, 몇 mm 등 일기예보식 수치)는 본문에 절대 직접 적지 말고, 서늘함·쌀쌀함·촉촉함·포근함 같은 감각으로만 풀어 쓰세요.
+4. quote에는 널리 알려진 짧은 격언이나 명언 1줄을, quoteAuthor에는 검증된 인물 또는 출처(확실하지 않으면 "— 오늘의 사색")를 적으세요.
 5. eng에는 딱딱한 여행·주문 회화 대신 위 편지의 감정·여운을 일상에서 담백하게 전하는 짧은 영어 문장(6~11단어 내외)을 작성하세요.
 6. 순수 JSON 객체 1개만 반환하세요.
 
 키 형식:
 {{
   "title": "짧고 서정적인 아침 글 제목",
-  "body": "실제 시·고전 인용과 정확한 출처가 담긴 짧은 2문단 편지 (150~220자 내외, 문단 사이는 \\n\\n)",
+  "body": "시인·작품 인용 없이 계절과 날씨 정서를 담은 짧은 2문단 편지 (150~220자 내외, 문단 사이는 \\n\\n)",
   "closing": "여운을 남기는 한 줄 맺음말",
   "quote": "오늘의 한 줄 명언",
   "quoteAuthor": "— 말한 사람 또는 출처",
@@ -193,104 +193,3 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
             print(f"Succeeded with model: {model_name}")
             break
         except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="ignore")
-            print(f"Model {model_name} HTTP {e.code}: {err_body[:300]}")
-        except Exception as e:
-            print(f"Model {model_name} failed: {e}")
-
-    if parsed is None:
-        print("All Gemini calls failed; using curated fallback entry so workflow succeeds.")
-        return build_fallback_entry(date_str, weather_info)
-
-    numeric_id = int(date_str.replace("-", ""))
-
-    return {
-        "id": numeric_id,
-        "date": date_str,
-        "weather": weather_info,
-        "title": str(parsed.get("title", "오늘의 하루편지")).strip(),
-        "body": str(parsed.get("body", "")).strip(),
-        "closing": str(parsed.get("closing", "오늘도 평안한 하루 보내세요.")).strip(),
-        "quote": str(parsed.get("quote", "작은 걸음이라도 멈추지 않는 사람은 결국 제 길에 닿는다.")).strip(),
-        "quoteAuthor": str(parsed.get("quoteAuthor", "— 오늘의 사색")).strip(),
-        "situation": str(parsed.get("situation", "오늘의 마음 · 여유")).strip(),
-        "eng": str(parsed.get("eng", "I move at my own steady pace today.")).strip(),
-        "pron": str(parsed.get("pron", "[아이 무브 앳 마이 오운 스테디 페이스 투데이.]")).strip(),
-        "meaning": str(parsed.get("meaning", "오늘 나는 나만의 꾸준한 걸음걸이로 나아갑니다.")).strip(),
-        "dialogue": str(parsed.get("dialogue", "")).strip(),
-    }
-
-
-def send_telegram(token: str, chat_id: str, entry: dict, site_url: str):
-    if not token or not chat_id:
-        return
-
-    link_line = f"\n👉 편지 열기: {site_url}" if site_url else ""
-    msg = (
-        f"☀️ *정원의 하루편지* ({entry['date']})\n"
-        f"*{entry['title']}*\n\n"
-        f"✦ \"{entry['quote']}\" {entry['quoteAuthor']}\n\n"
-        f"🌿 {entry['eng']}\n"
-        f"{entry['pron']} · {entry['meaning']}"
-        f"{link_line}"
-    )
-
-    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){token}/sendMessage"
-    payload = {
-        "chat_id": chat_id,
-        "text": msg,
-        "parse_mode": "Markdown",
-        "disable_web_page_preview": False,
-    }
-
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        resp.read()
-
-
-def main():
-    today_str = datetime.now(KST).strftime("%Y-%m-%d")
-    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-    site_url = os.getenv("SITE_URL", "").strip()
-
-    letters = load_letters()
-    existing_idx = next((i for i, item in enumerate(letters) if item.get("date") == today_str), None)
-
-    if existing_idx is not None and not force_run:
-        print(f"Entry for {today_str} already exists. Skipping.")
-        return
-
-    weather_info = get_current_weather()
-    print(f"Fetched weather: {weather_info}")
-
-    if not api_key:
-        print("GEMINI_API_KEY is missing; using curated fallback entry.")
-        new_entry = build_fallback_entry(today_str, weather_info)
-    else:
-        new_entry = generate_with_gemini(api_key, today_str, weather_info)
-
-    if existing_idx is not None:
-        letters[existing_idx] = new_entry
-    else:
-        letters.insert(0, new_entry)
-
-    save_letters(letters)
-    print(f"Saved letter for {today_str}: {new_entry['title']}")
-
-    try:
-        send_telegram(tg_token, tg_chat_id, new_entry, site_url)
-        print("Telegram notification sent.")
-    except urllib.error.URLError as e:
-        print(f"Telegram send failed (non-fatal): {e}")
-
-
-if __name__ == "__main__":
-    main()
