@@ -14,8 +14,10 @@ DEFAULT_LON = "129.2247"
 DEFAULT_CITY = "경주"
 
 CANDIDATE_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
 ]
 
 WEATHER_CODE_MAP = {
@@ -131,16 +133,16 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
 
 중요 규칙:
 1. 본문(body)은 길지 않게 공백 포함 150~220자 내외(짧은 2문단, 총 3~5문장)로 여백 있게 쓰세요.
-2. 본문 안에는 날씨·계절과 어울리는 시 구절이나 고전(채근담, 논어, 명심보감 등)의 짧은 인용을 자연스럽게 녹이고 출처를 괄호로 밝혀주세요. 확실한 구절만 인용하세요.
+2. 본문 안에는 날씨·계절과 어울리는 실제 시(詩) 구절이나 동서양 고전(채근담, 논어, 명심보감, 수필 등)의 짧은 인용을 자연스럽게 녹이고, 괄호 안에 "고전 산문 구절"처럼 뭉뚱그리지 말고 실제 책 이름·인물·시인 이름을 정확히 적어주세요. 확실히 아는 구절만 인용하세요.
 3. 실제 날씨와 모순되는 묘사는 절대 쓰지 말고, 도시 이름은 본문에 직접 쓰지 마세요.
-4. quote에는 본문 인용과 다른 짧은 한 줄 명언을, quoteAuthor에는 "— 인물 또는 출처"를 적으세요.
+4. quote에는 본문 인용과 다른 짧은 한 줄 명언을, quoteAuthor에는 "— 실제 인물 또는 출처"를 적으세요.
 5. eng에는 딱딱한 여행·주문 회화 대신 위 편지의 감정·여운을 일상에서 담백하게 전하는 짧은 영어 문장(6~11단어 내외)을 작성하세요.
 6. 순수 JSON 객체 1개만 반환하세요.
 
 키 형식:
 {{
   "title": "짧고 서정적인 아침 글 제목",
-  "body": "시나 고전 인용이 담긴 짧은 2문단 편지 (150~220자 내외, 문단 사이는 \\n\\n)",
+  "body": "실제 시·고전 인용과 정확한 출처가 담긴 짧은 2문단 편지 (150~220자 내외, 문단 사이는 \\n\\n)",
   "closing": "여운을 남기는 한 줄 맺음말",
   "quote": "오늘의 한 줄 명언",
   "quoteAuthor": "— 말한 사람 또는 출처",
@@ -212,50 +214,3 @@ def send_telegram(token: str, chat_id: str, entry: dict, site_url: str):
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        resp.read()
-
-
-def main():
-    today_str = datetime.now(KST).strftime("%Y-%m-%d")
-    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-    site_url = os.getenv("SITE_URL", "").strip()
-
-    letters = load_letters()
-    existing_idx = next((i for i, item in enumerate(letters) if item.get("date") == today_str), None)
-
-    if existing_idx is not None and not force_run:
-        print(f"Entry for {today_str} already exists. Skipping.")
-        return
-
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY is missing.")
-
-    weather_info = get_current_weather()
-    print(f"Fetched weather: {weather_info}")
-
-    new_entry = generate_with_gemini(api_key, today_str, weather_info)
-
-    if existing_idx is not None:
-        letters[existing_idx] = new_entry
-    else:
-        letters.insert(0, new_entry)
-
-    save_letters(letters)
-    print(f"Saved letter for {today_str}: {new_entry['title']}")
-
-    try:
-        send_telegram(tg_token, tg_chat_id, new_entry, site_url)
-        print("Telegram notification sent.")
-    except urllib.error.URLError as e:
-        print(f"Telegram send failed (non-fatal): {e}")
-
-
-if __name__ == "__main__":
-    main()
