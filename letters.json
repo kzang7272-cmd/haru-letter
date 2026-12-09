@@ -13,5 +13,20 @@
     "pron": "[메이 디스 젠틀 레인 브링 유 콰이어트 컴포트]",
     "meaning": "이 다정한 비가 당신에게 고요한 위로를 전해주길 바라요.",
     "dialogue": "A: It is drizzling quietly outside today. (오늘 밖에는 조용히 이슬비가 내리네요.)\nB: May this gentle rain bring you quiet comfort. (이 다정한 비가 당신에게 고요한 위로를 전해주길 바라요.)"
+  },
+  {
+    "id": 20261208,
+    "date": "2026-12-08",
+    "weather": "어제 아침 기록",
+    "title": "초겨울 바람 속에서 마음을 다잡으며",
+    "body": "차갑고 맑은 아침 공기가 옷깃을 여미게 합니다. 분주한 하루를 시작하기 전, \"비바람이 몰아쳐도 뿌리 깊은 나무는 흔들리지 않는다\"(채근담)는 구절을 가만히 되뇌어 봅니다.\n\n바깥공기가 쌀쌀할수록 마음 안쪽에는 따뜻한 온기 한 줌을 품고, 오늘 내게 주어진 자리에서 묵묵히 한 걸음을 내딛습니다.",
+    "closing": "흔들리지 않는 고요한 마음으로 오늘을 채워가시길 바랍니다.",
+    "quote": "뿌리가 깊은 나무는 바람에 흔들리지 않고, 샘이 깊은 물은 가뭄에 마르지 않는다.",
+    "quoteAuthor": "— 용비어천가",
+    "situation": "어제의 마음 · 단단한 뿌리",
+    "eng": "Keep a warm calm inside regardless of the chill.",
+    "pron": "[킵 어 웜 캄 인사이드 리가들리스 오브 더 칠.]",
+    "meaning": "바깥이 쌀쌀해도 마음속엔 따뜻한 평온을 간직하세요.",
+    "dialogue": "A: It feels quite chilly this morning. (오늘 아침은 꽤 쌀쌀하네요.)\nB: Keep a warm calm inside regardless of the chill. (바깥이 쌀쌀해도 마음속엔 따뜻한 평온을 간직하세요.)"
   }
 ]
