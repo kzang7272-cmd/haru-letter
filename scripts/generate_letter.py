@@ -226,37 +226,4 @@ def main():
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-    site_url = os.getenv("SITE_URL", "").strip()
-
-    letters = load_letters()
-    existing_idx = next((i for i, item in enumerate(letters) if item.get("date") == today_str), None)
-
-    if existing_idx is not None and not force_run:
-        print(f"Entry for {today_str} already exists. Skipping.")
-        return
-
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY is missing.")
-
-    weather_info = get_current_weather()
-    print(f"Fetched weather: {weather_info}")
-
-    new_entry = generate_with_gemini(api_key, today_str, weather_info)
-
-    if existing_idx is not None:
-        letters[existing_idx] = new_entry
-    else:
-        letters.insert(0, new_entry)
-
-    save_letters(letters)
-    print(f"Saved letter for {today_str}: {new_entry['title']}")
-
-    try:
-        send_telegram(tg_token, tg_chat_id, new_entry, site_url)
-        print("Telegram notification sent.")
-    except urllib.error.URLError as e:
-        print(f"Telegram send failed (non-fatal): {e}")
-
-
-if __name__ == "__main__":
-    main()
+    site_url = os.
