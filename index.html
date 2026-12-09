@@ -10,7 +10,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="정원의 하루편지" />
-
   <style>
     :root {
       --bg-paper: #FAF7F0;
@@ -31,490 +30,124 @@
       --radius-md: 15px;
       --radius-sm: 11px;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg-paper);
-      color: var(--ink-main);
+      margin: 0; padding: 0;
+      background: var(--bg-paper); color: var(--ink-main);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
+      line-height: 1.65; overflow-x: hidden;
     }
-
     body.font-lg { --font-scale: 1.12; }
     body.font-xl { --font-scale: 1.24; }
-
-    .app-shell {
-      max-width: 680px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding: 18px 16px 48px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--sage);
-      font-weight: 700;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: calc(22px * var(--font-scale));
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .app-shell { max-width: 680px; margin: 0 auto; min-height: 100vh; padding: 18px 16px 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; flex-direction: column; }
+    .brand-eyebrow { font-size: 11px; letter-spacing: 0.08em; color: var(--sage); font-weight: 700; }
+    .brand-title { margin: 0; font-size: calc(22px * var(--font-scale)); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--ink-main);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-main);
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-
-    .chip-btn:hover {
-      border-color: var(--sage);
-      background: var(--bg-accent-soft);
-    }
-
-    .date-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .chip-btn:hover { border-color: var(--sage); background: var(--bg-accent-soft); }
+    .date-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .date-nav-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--ink-main);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-main);
+      border-radius: 10px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
-
-    .date-nav-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-
-    .date-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink-sub);
-    }
-
+    .date-nav-btn:disabled { opacity: 0.4; cursor: default; }
+    .date-label { font-size: 13.5px; font-weight: 700; color: var(--ink-sub); }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 20px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
-
-    .letter-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-sage {
-      background: var(--bg-accent-soft);
-      color: var(--sage-deep);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
+    .letter-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .badge-sage { background: var(--bg-accent-soft); color: var(--sage-deep); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
     .bookmark-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-paper);
-      color: var(--ink-sub);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-paper); color: var(--ink-sub);
+      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-
-    .bookmark-btn.saved {
-      background: #FFF4DC;
-      border-color: #E2BE78;
-      color: #8A5A12;
-    }
-
-    .letter-title {
-      margin: 4px 0 14px;
-      font-size: calc(20px * var(--font-scale));
-      font-weight: 800;
-      line-height: 1.4;
-      color: var(--navy);
-    }
-
-    .letter-body p {
-      margin: 0 0 14px;
-      font-size: calc(16px * var(--font-scale));
-      line-height: calc(28px * var(--font-scale));
-      color: var(--ink-main);
-      word-break: keep-all;
-    }
-
-    .letter-closing {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      font-size: calc(14.5px * var(--font-scale));
-      font-style: italic;
-      color: var(--sage-deep);
-      font-weight: 600;
-    }
-
+    .bookmark-btn.saved { background: #FFF4DC; border-color: #E2BE78; color: #8A5A12; }
+    .letter-title { margin: 4px 0 14px; font-size: calc(20px * var(--font-scale)); font-weight: 800; line-height: 1.4; color: var(--navy); }
+    .letter-body p { margin: 0 0 14px; font-size: calc(16px * var(--font-scale)); line-height: calc(28px * var(--font-scale)); color: var(--ink-main); word-break: keep-all; }
+    .letter-closing { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: calc(14.5px * var(--font-scale)); font-style: italic; color: var(--sage-deep); font-weight: 600; }
     .quote-card {
-      background: #FBF8F1;
-      border: 1px solid #E7DFC8;
-      border-left: 4px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(182, 138, 68, 0.06);
+      background: #FBF8F1; border: 1px solid #E7DFC8; border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(182, 138, 68, 0.06);
     }
-
-    .quote-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #8E682A;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .quote-text {
-      margin: 0 0 6px;
-      font-size: calc(15.5px * var(--font-scale));
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.55;
-      word-break: keep-all;
-    }
-
-    .quote-author {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--ink-sub);
-      font-weight: 600;
-    }
-
+    .quote-label { font-size: 11.5px; font-weight: 800; color: #8E682A; letter-spacing: 0.04em; margin-bottom: 6px; display: block; }
+    .quote-text { margin: 0 0 6px; font-size: calc(15.5px * var(--font-scale)); font-weight: 700; color: var(--navy); line-height: 1.55; word-break: keep-all; }
+    .quote-author { font-size: calc(12.5px * var(--font-scale)); color: var(--ink-sub); font-weight: 600; }
     .english-card {
-      background: #F6F8F5;
-      border: 1px solid #DCE5DC;
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      background: #F6F8F5; border: 1px solid #DCE5DC;
+      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
     }
-
-    .english-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .english-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--sage-deep);
-      background: #E4EDE5;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .english-sentence {
-      font-size: calc(18px * var(--font-scale));
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.45;
-      margin: 8px 0 6px;
-    }
-
-    .english-pron {
-      font-size: calc(13.5px * var(--font-scale));
-      color: var(--sage);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .english-meaning {
-      font-size: calc(15px * var(--font-scale));
-      color: var(--ink-main);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .audio-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
+    .english-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .english-tag { font-size: 12px; font-weight: 700; color: var(--sage-deep); background: #E4EDE5; padding: 4px 10px; border-radius: 999px; }
+    .english-sentence { font-size: calc(18px * var(--font-scale)); font-weight: 800; color: var(--navy); line-height: 1.45; margin: 8px 0 6px; }
+    .english-pron { font-size: calc(13.5px * var(--font-scale)); color: var(--sage); font-weight: 600; margin-bottom: 4px; }
+    .english-meaning { font-size: calc(15px * var(--font-scale)); color: var(--ink-main); font-weight: 600; margin-bottom: 14px; }
+    .audio-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .audio-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: none; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .audio-btn.normal {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .audio-btn.slow {
-      background: var(--sage);
-      color: #fff;
-    }
-
+    .audio-btn.normal { background: var(--navy); color: #fff; }
+    .audio-btn.slow { background: var(--sage); color: #fff; }
     .dialogue-box {
-      background: #fff;
-      border: 1px solid #E1E7E1;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: calc(13.5px * var(--font-scale));
-      color: var(--ink-sub);
-      white-space: pre-line;
-      line-height: 1.6;
+      background: #fff; border: 1px solid #E1E7E1; border-radius: var(--radius-sm);
+      padding: 12px 14px; font-size: calc(13.5px * var(--font-scale)); color: var(--ink-sub); white-space: pre-line; line-height: 1.6;
     }
-
-    .bottom-bar {
-      display: flex;
-      justify-content: center;
-      padding-top: 4px;
-    }
-
+    .bottom-bar { display: flex; justify-content: center; padding-top: 4px; }
     .alarm-trigger-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--ink-sub);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-sub);
+      border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-
-    .alarm-trigger-btn:hover {
-      border-color: var(--sage);
-      color: var(--navy);
-    }
-
+    .alarm-trigger-btn:hover { border-color: var(--sage); color: var(--navy); }
     .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(16, 24, 34, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 999;
+      position: fixed; inset: 0; background: rgba(16, 24, 34, 0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 999;
     }
-
-    .sheet-backdrop.open {
-      display: flex;
-    }
-
+    .sheet-backdrop.open { display: flex; }
     .sheet-panel {
-      background: var(--bg-card);
-      width: 100%;
-      max-width: 680px;
-      max-height: 78vh;
-      overflow-y: auto;
-      border-radius: 24px 24px 0 0;
-      padding: 20px 18px 28px;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
+      background: var(--bg-card); width: 100%; max-width: 680px; max-height: 78vh; overflow-y: auto;
+      border-radius: 24px 24px 0 0; padding: 20px 18px 28px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
     }
-
-    .sheet-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .sheet-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .sheet-desc {
-      margin: 0 0 14px;
-      font-size: 13.5px;
-      color: var(--ink-sub);
-    }
-
-    .time-input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sheet-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); }
+    .sheet-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-sub); }
+    .time-input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
     .time-input-row input[type="time"] {
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      background: var(--bg-paper);
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 15px; font-weight: 700; color: var(--navy); background: var(--bg-paper);
     }
-
-    .sheet-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
+    .sheet-actions { display: flex; gap: 8px; justify-content: flex-end; }
     .btn-secondary {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--ink-main);
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-main);
+      border-radius: 11px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-
     .btn-primary {
-      border: none;
-      background: var(--sage);
-      color: #fff;
-      border-radius: 11px;
-      padding: 9px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; background: var(--sage); color: #fff;
+      border-radius: 11px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-
-    .archive-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .archive-list { display: flex; flex-direction: column; gap: 9px; }
     .archive-item {
-      background: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
+      background: var(--bg-paper); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 13px 15px; cursor: pointer; text-align: left; width: 100%;
     }
-
-    .archive-item:hover {
-      border-color: var(--sage);
-    }
-
-    .archive-date {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
-
-    .archive-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 2px 0;
-    }
-
-    .archive-eng {
-      font-size: 12.5px;
-      color: var(--sage-deep);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--ink-muted);
-      font-size: 13.5px;
-    }
-
+    .archive-item:hover { border-color: var(--sage); }
+    .archive-date { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+    .archive-title { font-size: 15px; font-weight: 800; color: var(--navy); margin: 2px 0; }
+    .archive-eng { font-size: 12.5px; color: var(--sage-deep); }
+    .empty-state { text-align: center; padding: 28px 12px; color: var(--ink-muted); font-size: 13.5px; }
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 2000;
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+      background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s ease;
+      z-index: 2000; max-width: 90vw; text-align: center;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -532,40 +165,42 @@
 
     <div class="date-bar">
       <button class="date-nav-btn" id="prevBtn" type="button" onclick="stepLetter(1)">← 이전 글</button>
-      <span class="date-label" id="currentDateLabel">불러오는 중...</span>
+      <span class="date-label" id="currentDateLabel">2026-12-09</span>
       <button class="date-nav-btn" id="nextBtn" type="button" onclick="stepLetter(-1)">다음 글 →</button>
     </div>
 
     <article class="card">
       <div class="letter-meta">
-        <span class="badge-sage" id="letterTheme">오늘의 마음</span>
+        <span class="badge-sage" id="letterTheme">오늘의 마음 · 차분한 시작</span>
         <button class="bookmark-btn" id="bookmarkBtn" type="button" onclick="toggleBookmark()">🔖 담아두기</button>
       </div>
-      <h2 class="letter-title" id="letterTitle"></h2>
-      <div class="letter-body" id="letterBody"></div>
-      <div class="letter-closing" id="letterClosing"></div>
+      <h2 class="letter-title" id="letterTitle">하루를 여는 조용한 호흡</h2>
+      <div class="letter-body" id="letterBody">
+        <p>오늘 할 일들이 하나둘 머릿속에 떠오르기 전, 의자에 등을 기대고 숨을 한 번 깊게 고릅니다.</p>
+        <p>“천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.” 옛말처럼 눈앞의 첫걸음을 차분히 떼는 것만으로도 하루의 결은 충분히 단단해집니다.</p>
+      </div>
+      <div class="letter-closing" id="letterClosing">차분한 호흡과 함께 오늘 하루를 시작해 보세요.</div>
     </article>
 
     <aside class="quote-card" aria-label="오늘의 한 줄 명언">
       <span class="quote-label">✦ 오늘의 한 줄 명언</span>
-      <p class="quote-text" id="quoteText"></p>
-      <div class="quote-author" id="quoteAuthor"></div>
+      <p class="quote-text" id="quoteText">작은 걸음이라도 매일 내딛는 사람은 결국 원하는 곳에 닿는다.</p>
+      <div class="quote-author" id="quoteAuthor">— 오늘의 사색</div>
     </aside>
 
     <section class="english-card" aria-label="오늘의 한 줄 영어">
       <div class="english-header">
         <span class="english-tag">편지와 이어지는 한 줄 영어</span>
       </div>
-      <div class="english-sentence" id="engSentence"></div>
-      <div class="english-pron" id="engPron"></div>
-      <div class="english-meaning" id="engMeaning"></div>
-
+      <div class="english-sentence" id="engSentence">Take a deep breath and start gently.</div>
+      <div class="english-pron" id="engPron">[테이크 어 딥 브레스 앤드 스타트 젠틀리.]</div>
+      <div class="english-meaning" id="engMeaning">깊게 숨을 한 번 쉬고 부드럽게 시작해 보세요.</div>
       <div class="audio-controls">
         <button class="audio-btn normal" type="button" onclick="speakEnglish(1.0)">🔊 원어민 발음 듣기</button>
         <button class="audio-btn slow" type="button" onclick="speakEnglish(0.72)">🐢 천천히 듣기</button>
       </div>
-
-      <div class="dialogue-box" id="engDialogue"></div>
+      <div class="dialogue-box" id="engDialogue">A: Ready for a busy day? (바쁜 하루 준비됐나요?)
+B: Take a deep breath and start gently. (깊게 숨을 한 번 쉬고 부드럽게 시작해 보려고요.)</div>
     </section>
 
     <footer class="bottom-bar">
@@ -610,10 +245,10 @@
         id: 20261209,
         date: "2026-12-09",
         title: "하루를 여는 조용한 호흡",
-        body: "오늘 할 일들이 하나둘 머릿속에 떠오르기 전, 의자에 등을 기대고 숨을 한 번 깊게 고릅니다.\n\n모든 일을 서둘러 해치우려 애쓰기보다, 지금 눈앞의 첫걸음을 차분히 떼는 것만으로도 하루의 결은 충분히 단단해집니다.",
+        body: "오늘 할 일들이 하나둘 머릿속에 떠오르기 전, 의자에 등을 기대고 숨을 한 번 깊게 고릅니다.\n\n“천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.” 옛말처럼 눈앞의 첫걸음을 차분히 떼는 것만으로도 하루의 결은 충분히 단단해집니다.",
         closing: "차분한 호흡과 함께 오늘 하루를 시작해 보세요.",
-        quote: "천천히 가는 것을 두려워하지 말고, 멈춰 서는 것만을 두려워하라.",
-        quoteAuthor: "— 옛 격언",
+        quote: "작은 걸음이라도 매일 내딛는 사람은 결국 원하는 곳에 닿는다.",
+        quoteAuthor: "— 오늘의 사색",
         situation: "오늘의 마음 · 차분한 시작",
         eng: "Take a deep breath and start gently.",
         pron: "[테이크 어 딥 브레스 앤드 스타트 젠틀리.]",
@@ -624,4 +259,198 @@
 
     const STORAGE_KEYS = {
       SAVED: "haru_letter_saved_ids_v1",
-      ALARM
+      ALARM: "haru_letter_alarm_time_v1",
+      FONT: "haru_letter_font_mode_v1"
+    };
+
+    let letters = FALLBACK_LETTERS.slice();
+    let currentIndex = 0;
+    let savedIds = new Set();
+    let alarmTime = "08:45";
+    let fontMode = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function getKstTodayStr() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    function loadPreferences() {
+      try {
+        const rawSaved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED) || "[]");
+        if (Array.isArray(rawSaved)) savedIds = new Set(rawSaved);
+      } catch (e) {}
+      const savedAlarm = localStorage.getItem(STORAGE_KEYS.ALARM);
+      if (savedAlarm && /^\d{2}:\d{2}$/.test(savedAlarm)) alarmTime = savedAlarm;
+      document.getElementById("alarmTimeInput").value = alarmTime;
+      const savedFont = Number(localStorage.getItem(STORAGE_KEYS.FONT) || "0");
+      if ([0, 1, 2].includes(savedFont)) {
+        fontMode = savedFont;
+        applyFontClass();
+      }
+    }
+
+    function applyFontClass() {
+      document.body.classList.remove("font-lg", "font-xl");
+      if (fontMode === 1) document.body.classList.add("font-lg");
+      if (fontMode === 2) document.body.classList.add("font-xl");
+      const labels = ["가+ 글자크기", "가++ 크게", "가+++ 아주 크게"];
+      document.getElementById("fontSizeBtn").textContent = labels[fontMode];
+    }
+
+    function cycleFontSize() {
+      fontMode = (fontMode + 1) % 3;
+      localStorage.setItem(STORAGE_KEYS.FONT, String(fontMode));
+      applyFontClass();
+      showToast("글자 크기를 조절했어요.");
+    }
+
+    async function loadLettersData() {
+      try {
+        const res = await fetch("./letters.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) letters = data;
+        }
+      } catch (e) {}
+      const today = getKstTodayStr();
+      const todayIdx = letters.findIndex(item => item.date === today);
+      currentIndex = todayIdx >= 0 ? todayIdx : 0;
+      renderCurrentLetter();
+    }
+
+    function renderCurrentLetter() {
+      const item = letters[currentIndex];
+      if (!item) return;
+      document.getElementById("currentDateLabel").textContent = item.date || "";
+      document.getElementById("letterTheme").textContent = item.situation || "오늘의 마음";
+      document.getElementById("letterTitle").textContent = item.title || "";
+      const bodyEl = document.getElementById("letterBody");
+      bodyEl.innerHTML = "";
+      String(item.body || "").split(/\n\n+/).map(p => p.trim()).filter(Boolean).forEach(pText => {
+        const p = document.createElement("p");
+        p.textContent = pText;
+        bodyEl.appendChild(p);
+      });
+      document.getElementById("letterClosing").textContent = item.closing || "";
+      document.getElementById("quoteText").textContent = item.quote || "작은 걸음이라도 매일 내딛는 사람은 결국 원하는 곳에 닿는다.";
+      document.getElementById("quoteAuthor").textContent = item.quoteAuthor || "— 오늘의 사색";
+      document.getElementById("engSentence").textContent = item.eng || "";
+      document.getElementById("engPron").textContent = item.pron || "";
+      document.getElementById("engMeaning").textContent = item.meaning || "";
+      document.getElementById("engDialogue").textContent = item.dialogue || "";
+      document.getElementById("prevBtn").disabled = currentIndex >= letters.length - 1;
+      document.getElementById("nextBtn").disabled = currentIndex <= 0;
+      const bmBtn = document.getElementById("bookmarkBtn");
+      const isSaved = savedIds.has(item.id);
+      bmBtn.classList.toggle("saved", isSaved);
+      bmBtn.textContent = isSaved ? "★ 담아둠" : "🔖 담아두기";
+    }
+
+    function stepLetter(delta) {
+      const nextIdx = currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < letters.length) {
+        currentIndex = nextIdx;
+        renderCurrentLetter();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleBookmark() {
+      const item = letters[currentIndex];
+      if (!item) return;
+      if (savedIds.has(item.id)) {
+        savedIds.delete(item.id);
+        showToast("담아둔 글에서 뺐어요.");
+      } else {
+        savedIds.add(item.id);
+        showToast("보관함에 담아두었어요.");
+      }
+      localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify([...savedIds]));
+      renderCurrentLetter();
+    }
+
+    function openSavedSheet() {
+      const savedEl = document.getElementById("savedList");
+      const savedItems = letters.map((item, idx) => ({ item, idx })).filter(({ item }) => savedIds.has(item.id));
+      savedEl.innerHTML = "";
+      if (savedItems.length === 0) {
+        savedEl.innerHTML = '<div class="empty-state">아직 담아둔 글이 없습니다.<br />편지 오른쪽 위의 <strong>담아두기</strong>를 누르면 이곳에 모입니다.</div>';
+      } else {
+        savedItems.forEach(({ item, idx }) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "archive-item";
+          btn.innerHTML = `<div class="archive-date">${item.date || ""} · ${item.meaning || ""}</div><div class="archive-title">${item.title || ""}</div><div class="archive-eng">${item.eng || ""}</div>`;
+          btn.onclick = () => { currentIndex = idx; renderCurrentLetter(); closeSheet("savedSheet"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+          savedEl.appendChild(btn);
+        });
+      }
+      document.getElementById("savedSheet").classList.add("open");
+    }
+
+    function openAlarmSheet() {
+      document.getElementById("alarmTimeInput").value = alarmTime;
+      document.getElementById("alarmSheet").classList.add("open");
+    }
+
+    function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+    function backdropClose(e, id) { if (e.target.id === id) closeSheet(id); }
+
+    function saveAlarmTime() {
+      const val = document.getElementById("alarmTimeInput").value;
+      if (!val) return;
+      alarmTime = val;
+      localStorage.setItem(STORAGE_KEYS.ALARM, alarmTime);
+      closeSheet("alarmSheet");
+      showToast(`알람 시각을 ${alarmTime}으로 저장했어요.`);
+    }
+
+    function playFallbackAudio(text, rate) {
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(text)}`;
+      const audio = new Audio(url);
+      audio.playbackRate = rate;
+      audio.play().then(() => showToast("🔊 영어 발음을 읽고 있어요...")).catch(() => showToast("소리가 안 나면 ⋮ 메뉴에서 [크롬(Chrome)으로 열기]를 눌러보세요."));
+    }
+
+    function speakEnglish(rate) {
+      const item = letters[currentIndex];
+      if (!item || !item.eng) return;
+      if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+        try {
+          const synth = window.speechSynthesis;
+          synth.cancel();
+          const utter = new SpeechSynthesisUtterance(item.eng);
+          utter.lang = "en-US";
+          utter.rate = rate;
+          const voices = synth.getVoices();
+          if (voices && voices.length > 0) {
+            const preferred = voices.find(v => v.lang === "en-US" && v.name.includes("Google")) || voices.find(v => v.lang === "en-US") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+            if (preferred) utter.voice = preferred;
+          }
+          utter.onstart = () => showToast("🔊 영어 발음을 읽고 있어요...");
+          utter.onerror = () => playFallbackAudio(item.eng, rate);
+          setTimeout(() => { try { synth.speak(utter); } catch (err) { playFallbackAudio(item.eng, rate); } }, 60);
+          return;
+        } catch (e) { playFallbackAudio(item.eng, rate); return; }
+      }
+      playFallbackAudio(item.eng, rate);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    loadPreferences();
+    loadLettersData();
+  </script>
+</body>
+</html>
