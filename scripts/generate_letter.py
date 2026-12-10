@@ -1,6 +1,7 @@
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -193,4 +194,107 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
             print(f"Succeeded with model: {model_name}")
             break
         except urllib.error.HTTPError as e:
-            raise
+            print(f"HTTP error with {model_name}: {e.code} {e.reason}")
+            continue
+        except Exception as e:
+            print(f"Error with {model_name}: {e}")
+            continue
+
+    if not parsed or not isinstance(parsed, dict):
+        print("All Gemini models failed. Using fallback entry.")
+        return build_fallback_entry(date_str, weather_info)
+
+    numeric_id = int(date_str.replace("-", ""))
+    fallback = build_fallback_entry(date_str, weather_info)
+
+    return {
+        "id": numeric_id,
+        "date": date_str,
+        "weather": weather_info,
+        "title": parsed.get("title") or fallback["title"],
+        "body": parsed.get("body") or fallback["body"],
+        "closing": parsed.get("closing") or fallback["closing"],
+        "quote": parsed.get("quote") or fallback["quote"],
+        "quoteAuthor": parsed.get("quoteAuthor") or fallback["quoteAuthor"],
+        "situation": parsed.get("situation") or fallback["situation"],
+        "eng": parsed.get("eng") or fallback["eng"],
+        "pron": parsed.get("pron") or fallback["pron"],
+        "meaning": parsed.get("meaning") or fallback["meaning"],
+        "dialogue": parsed.get("dialogue") or fallback["dialogue"],
+    }
+
+
+def send_telegram_notification(entry: dict):
+    bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    site_url = os.getenv("SITE_URL", "[https://vivida2026.github.io](https://vivida2026.github.io)").strip()
+
+    if not bot_token or not chat_id:
+        print("Telegram credentials not set. Skipping notification.")
+        return
+
+    text = (
+        f"☀️ <b>정원의 하루편지 ({entry['date']})</b>\n\n"
+        f"<b>{entry['title']}</b>\n"
+        f"{entry['body']}\n\n"
+        f"💬 <i>{entry['eng']}</i>\n"
+        f"{entry['meaning']}\n\n"
+        f"👉 <a href=\"{site_url}\">정원의 하루편지 열기</a>"
+    )
+
+    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){bot_token}/sendMessage"
+    payload = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": False,
+    }
+
+    try:
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            print(f"Telegram sent: {resp.status}")
+    except Exception as e:
+        print(f"Telegram notification failed: {e}")
+
+
+def main():
+    now_kst = datetime.now(KST)
+    date_str = now_kst.strftime("%Y-%m-%d")
+    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
+
+    letters = load_letters()
+    existing_idx = next((i for i, item in enumerate(letters) if item.get("date") == date_str), None)
+
+    if existing_idx is not None and not force_run:
+        print(f"Entry for {date_str} already exists and FORCE_RUN is false. Skipping.")
+        return
+
+    weather_info = get_current_weather()
+    print(f"Date: {date_str} | Weather: {weather_info}")
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if api_key:
+        new_entry = generate_with_gemini(api_key, date_str, weather_info)
+    else:
+        print("GEMINI_API_KEY not found. Using fallback entry.")
+        new_entry = build_fallback_entry(date_str, weather_info)
+
+    if existing_idx is not None:
+        letters[existing_idx] = new_entry
+    else:
+        letters.insert(0, new_entry)
+
+    save_letters(letters)
+    print(f"Saved entry for {date_str} to {LETTERS_PATH}")
+
+    send_telegram_notification(new_entry)
+
+
+if __name__ == "__main__":
+    main()
