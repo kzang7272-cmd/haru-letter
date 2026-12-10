@@ -193,3 +193,4 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
             print(f"Succeeded with model: {model_name}")
             break
         except urllib.error.HTTPError as e:
+            raise
