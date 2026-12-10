@@ -1,7 +1,6 @@
 import json
 import os
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -42,6 +41,22 @@ WEATHER_CODE_MAP = {
     96: "우박을 동반한 뇌우",
     99: "강한 우박과 뇌우",
 }
+
+# 실제로 쓰이지 않는 어색한 조어만 바른 표준어로 치환
+NON_STANDARD_WORDS = {
+    "가만함": "고요함",
+    "가만함이": "고요함이",
+    "가만함을": "고요함을",
+    "가만함으로": "고요함으로",
+}
+
+
+def sanitize_korean_text(text: str) -> str:
+    if not text:
+        return text
+    for bad, good in NON_STANDARD_WORDS.items():
+        text = text.replace(bad, good)
+    return text.strip()
 
 
 def get_current_weather() -> str:
@@ -166,7 +181,8 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
 3. 실제 날씨와 모순되는 묘사는 절대 쓰지 마세요. 또한 도시 이름이나 기온 숫자(예: 7도, 칠 도, 영하 몇 도, 몇 mm 등 일기예보식 수치)는 본문에 절대 직접 적지 말고, 서늘함·쌀쌀함·촉촉함·포근함 같은 감각으로만 풀어 쓰세요.
 4. quote에는 널리 알려진 짧은 격언이나 명언 1줄을, quoteAuthor에는 검증된 인물 또는 출처(확실하지 않으면 "— 오늘의 사색")를 적으세요.
 5. eng에는 딱딱한 여행·주문 회화 대신 위 편지의 감정·여운을 일상에서 담백하게 전하는 짧은 영어 문장(6~11단어 내외)을 작성하세요.
-6. 순수 JSON 객체 1개만 반환하세요.
+6. 다정함, 느긋함, 서늘함, 포근함 같은 자연스러운 한국어 표현은 잘 살리되, '가만함'처럼 사전에 없는 어색한 조어는 절대 쓰지 말고 품격 있는 표준 한국어만 사용하세요.
+7. 순수 JSON 객체 1개만 반환하세요.
 
 키 형식:
 {{
@@ -211,16 +227,16 @@ def generate_with_gemini(api_key: str, date_str: str, weather_info: str) -> dict
         "id": numeric_id,
         "date": date_str,
         "weather": weather_info,
-        "title": parsed.get("title") or fallback["title"],
-        "body": parsed.get("body") or fallback["body"],
-        "closing": parsed.get("closing") or fallback["closing"],
-        "quote": parsed.get("quote") or fallback["quote"],
-        "quoteAuthor": parsed.get("quoteAuthor") or fallback["quoteAuthor"],
-        "situation": parsed.get("situation") or fallback["situation"],
-        "eng": parsed.get("eng") or fallback["eng"],
-        "pron": parsed.get("pron") or fallback["pron"],
-        "meaning": parsed.get("meaning") or fallback["meaning"],
-        "dialogue": parsed.get("dialogue") or fallback["dialogue"],
+        "title": sanitize_korean_text(parsed.get("title")) or fallback["title"],
+        "body": sanitize_korean_text(parsed.get("body")) or fallback["body"],
+        "closing": sanitize_korean_text(parsed.get("closing")) or fallback["closing"],
+        "quote": sanitize_korean_text(parsed.get("quote")) or fallback["quote"],
+        "quoteAuthor": sanitize_korean_text(parsed.get("quoteAuthor")) or fallback["quoteAuthor"],
+        "situation": sanitize_korean_text(parsed.get("situation")) or fallback["situation"],
+        "eng": (parsed.get("eng") or fallback["eng"]).strip(),
+        "pron": (parsed.get("pron") or fallback["pron"]).strip(),
+        "meaning": sanitize_korean_text(parsed.get("meaning")) or fallback["meaning"],
+        "dialogue": sanitize_korean_text(parsed.get("dialogue")) or fallback["dialogue"],
     }
 
 
