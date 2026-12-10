@@ -2,7 +2,7 @@ name: Daily Morning Letter Generator
 
 on:
   schedule:
-    - cron: '0 21 * * *'
+    - cron: '50 20 * * *' # 한국 시간(KST) 매일 오전 5:50 실행 (6시 전 도착용)
   workflow_dispatch:
     inputs:
       force_run:
