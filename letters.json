@@ -1,5 +1,20 @@
 [
   {
+    "id": 20261210,
+    "date": "2026-12-10",
+    "weather": "차분한 초겨울 아침",
+    "title": "서두르지 않고 채워가는 오늘의 온기",
+    "body": "차분한 겨울 아침 공기 속에 조용히 숨을 고르며 하루를 엽니다.\n\n분주한 걸음을 한 템포 늦추고, 따스한 차 한 잔의 온기를 품으며 마음의 여유를 채워가는 하루 보내세요.",
+    "closing": "오늘도 당신의 걸음마다 잔잔한 평안이 머물기를 응원합니다.",
+    "quote": "천천히 가더라도 멈추지 않는 사람이 결국 가장 멀리 간다.",
+    "quoteAuthor": "— 정원의 하루편지",
+    "situation": "차분한 아침 · 따뜻한 여유",
+    "eng": "Slow down and let today's quiet warmth fill your heart.",
+    "pron": "[슬로우 다운 앤 렛 투데이즈 콰이어트 웜스 필 유어 하트]",
+    "meaning": "걸음을 조금 늦추고 오늘의 고요한 온기로 마음을 채워보세요.",
+    "dialogue": "A: You seem to be taking things slow this morning. (오늘 아침은 한결 여유로워 보이네요.)\nB: Yes, I'm trying to let today's quiet warmth fill my heart. (네, 오늘의 고요한 온기로 마음을 채워보려고요.)"
+  },
+  {
     "id": 20261209,
     "date": "2026-12-09",
     "weather": "초겨울 아침 이슬비",
