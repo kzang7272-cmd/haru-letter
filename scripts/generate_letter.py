@@ -355,15 +355,46 @@ def call_gemini_model(model_name: str, api_key: str, prompt: str) -> dict:
     return json.loads(text)
 
 
+# 2. 본문 글감 회전: 날씨가 본문의 주인공이 되지 않도록 날짜마다 출발 각도를 바꾼다
+LETTER_THEMES = [
+    "오늘의 명언에서 출발하세요. 명언이 던지는 질문이나 장면을 오늘의 일상 속에서 풀어 쓰세요. 날씨 얘기로 시작하지 마세요.",
+    "계절의 구체적인 한 장면에서 출발하세요. 정원의 식물, 길가의 나무, 창가의 빛, 새벽 소리처럼 눈에 보이고 손에 잡히는 장면 하나를 골라 쓰세요. 날씨를 주제로 삼지 마세요.",
+    "일상의 작은 순간에서 출발하세요. 차 한 잔, 아침 식사, 손으로 하는 일, 산책길에서 마주친 것 같은 구체적인 생활 장면을 쓰세요.",
+    "사람에게서 출발하세요. 곁에 있는 사람, 그리운 사람, 오늘 만날 사람에게 건네는 말처럼, 누군가를 떠올리며 쓰세요.",
+    "오늘 할 작은 일 하나에서 출발하세요. 그 일을 정하고, 그 일을 대하는 마음을 쓰세요. 거창한 다짐이 아니라 손에 잡히는 일 하나면 됩니다.",
+    "독자에게 던지는 짧은 질문에서 출발하세요. 질문 하나로 아침을 열고, 그 질문에 답하듯 짧게 이어가세요.",
+]
+
+FALLBACK_LETTERS = [
+    ("겨울 아침, 작은 일 하나부터",
+     "오늘 할 일 중에서 가장 작은 것 하나를 먼저 골라봅니다. 그 하나만 정성껏 매듭지으면 하루는 이미 잘 시작한 겁니다. 크지 않아도 괜찮습니다.",
+     "작은 일 하나가 하루를 단단하게 만듭니다."),
+    ("겨울 아침, 차 한 잔의 여유",
+     "따뜻한 차 한 잔을 앞에 두고 오늘 하루를 가만히 그려봅니다. 서두를 일은 뒤로 미루고, 지금 이 한 모금의 온기부터 챙기세요.",
+     "오늘도 따뜻한 하루 보내세요."),
+    ("겨울 아침, 곁에 있는 사람에게",
+     "오늘 만날 사람 한 명을 떠올려봅니다. 짧은 인사 한 마디, 따뜻한 말 한 줄이면 충분합니다. 그 한 줄이 하루를 부드럽게 만듭니다.",
+     "오늘 만나는 사람에게 따뜻한 말 한 줄 건네 보세요."),
+]
+
+def pick_theme(date_str: str) -> str:
+    day_of_year = datetime.strptime(date_str, "%Y-%m-%d").timetuple().tm_yday
+    return LETTER_THEMES[day_of_year % len(LETTER_THEMES)]
+
+def pick_fallback_letter(date_str: str) -> tuple[str, str, str]:
+    day_of_year = datetime.strptime(date_str, "%Y-%m-%d").timetuple().tm_yday
+    return FALLBACK_LETTERS[day_of_year % len(FALLBACK_LETTERS)]
+
 def build_fallback_entry(date_str: str, weather_info: str, quote: str, quote_author: str, eng_pack: dict) -> dict:
     numeric_id = int(date_str.replace("-", ""))
+    fb_title, fb_body, fb_closing = pick_fallback_letter(date_str)
     return {
         "id": numeric_id,
         "date": date_str,
         "weather": weather_info,
-        "title": "겨울 아침, 마음을 다독이는 첫 호흡",
-        "body": "차가운 아침 공기를 깊게 들이마시며 오늘 해야 할 일들을 차분히 내려놓습니다. 서두르지 않아도 괜찮습니다.\n\n지금 눈앞에 놓인 작은 일 하나를 정성껏 매듭짓는 것만으로 하루는 충분히 단단해집니다.",
-        "closing": "오늘도 나만의 호흡으로 평안히 걸어가시길 바랍니다.",
+        "title": fb_title,
+        "body": fb_body,
+        "closing": fb_closing,
         "quote": quote,
         "quoteAuthor": quote_author,
         "situation": eng_pack["situation"],
@@ -375,24 +406,28 @@ def build_fallback_entry(date_str: str, weather_info: str, quote: str, quote_aut
 
 
 def generate_with_gemini(api_key: str, date_str: str, weather_info: str, quote: str, quote_author: str, eng_pack: dict) -> dict:
+    theme = pick_theme(date_str)
     prompt = f"""
 오늘은 {date_str}입니다.
-실제 아침 날씨 정보: [{weather_info}]
+실제 아침 날씨 정보: [{weather_info}] (이 정보는 아래 weather 칸에만 그대로 적습니다. 본문의 소재나 시작 문장으로 쓰지 마세요.)
 오늘 함께 실릴 명언: "{quote}" ({quote_author})
+오늘의 글감(반드시 이 각도에서 본문을 시작하세요): {theme}
 
-위 날짜와 실제 날씨, 그리고 오늘의 명언 분위기에 어울리는 한국어 아침 편지 1편(제목, 본문, 맺음말)만 정갈하게 작성해 주세요.
+위 명언과 오늘의 글감에 어울리는 한국어 아침 편지 1편(제목, 본문, 맺음말)만 정갈하게 작성해 주세요.
 
 중요 규칙:
 1. 본문(body)은 짧게 공백 포함 90~120자 내외(한 문단, 총 2~3문장)로 간결하게 쓰세요.
 2. 본문(body)에는 시인·작가의 시 구절이나 괄호 출처 표기를 절대 넣지 마세요.
-3. 실제 날씨와 모순되는 묘사는 절대 쓰지 마세요. 도시 이름이나 기온 숫자(예: 7도, 칠 도, 영하 몇 도, 몇 mm 등 일기예보식 수치)는 본문에 절대 직접 적지 말고, 서늘함·쌀쌀함·촉촉함·포근함 같은 감각으로만 풀어 쓰세요.
-4. 다정함, 느긋함, 서늘함, 포근함 같은 자연스러운 한국어 표현은 잘 살리되, '가만함'처럼 사전에 없는 어색한 조어는 절대 쓰지 말고 품격 있는 표준 한국어만 사용하세요.
-5. 순수 JSON 객체 1개만 반환하세요.
+3. 실제 날씨와 모순되는 묘사는 절대 쓰지 마세요. 도시 이름이나 기온 숫자(예: 7도, 칠 도, 영하 몇 도, 몇 mm 등 일기예보식 수치)는 본문에 절대 직접 적지 말고, 서늘함·쌀쌀함·촉촉함·포근함 같은 감각으로만 풀어 쓰세요. 날씨 묘사는 본문에서 한 구절을 넘지 않게 하고, 첫 문장에는 절대 날씨를 쓰지 마세요.
+4. 반복 금지: '깊게 숨을 쉬다', '고요한 공기', '서두르지 않고 천천히', '마음에 온기를 품다', '차분히 내려놓다' 같은 표현과, 날씨로 시작해 숨 쉬고 천천히 가자는 틀은 쓰지 마세요. 매일 다른 문장 구조와 다른 단어로 시작하세요.
+5. 이 편지는 새벽 5시 50분에 만들어집니다. 12월~3월에는 해가 뜨기 전이므로 햇살·햇빛 묘사는 쓰지 마세요.
+6. 다정함, 느긋함, 서늘함, 포근함 같은 자연스러운 한국어 표현은 잘 살리되, '가만함'처럼 사전에 없는 어색한 조어는 절대 쓰지 말고 품격 있는 표준 한국어만 사용하세요.
+7. 순수 JSON 객체 1개만 반환하세요.
 
 키 형식:
 {{
   "title": "짧고 서정적인 아침 글 제목",
-  "body": "계절과 날씨 정서를 담은 짧은 한 문단 편지 (90~120자 내외)",
+  "body": "오늘의 글감 각도에서 출발하는 짧은 한 문단 편지 (90~120자 내외)",
   "closing": "여운을 남기는 한 줄 맺음말"
 }}
 """.strip()
