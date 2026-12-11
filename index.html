@@ -164,6 +164,7 @@
       <div class="top-actions">
         <button class="chip-btn" type="button" onclick="openSavedSheet()">★ 보관함</button>
         <button class="chip-btn" id="fontSizeBtn" type="button" onclick="cycleFontSize()">가+ 글자크기</button>
+        <button class="chip-btn" type="button" onclick="shareLetter()">공유하기</button>
       </div>
     </header>
 
@@ -451,6 +452,19 @@ B: I move at my own steady pace today. (오늘 나는 나만의 꾸준한 걸음
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    async function shareLetter() {
+      const data = { title: "정원의 하루편지", text: "정원의 하루편지", url: "https://vivida2026.github.io/haru-letter/" };
+      try {
+        if (navigator.share) { await navigator.share(data); return; }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      try {
+        await navigator.clipboard.writeText(data.url);
+        showToast("링크가 복사됐어요");
+      } catch (e) {
+        showToast(data.url);
+      }
     }
 
     loadPreferences();
